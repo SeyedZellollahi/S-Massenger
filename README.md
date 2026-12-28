@@ -4,11 +4,7 @@
 
 🔐 پیام‌رسان امن با رمزنگاری سرتاسری | Secure End-to-End Encrypted Messenger
 
-https://img.shields.io/badge/Version-1.1-6366f1?style=for-the-badge&logo=semanticrelease&logoColor=white
-https://img.shields.io/badge/Cloudflare-Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white
-https://img.shields.io/badge/End--to--End-Encrypted-22d3ee?style=for-the-badge&logo=letsencrypt&logoColor=white
-https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&logo=opensourceinitiative&logoColor=white
-https://img.shields.io/badge/فارسی-English-ef4444?style=for-the-badge&logo=googletranslate&logoColor=white
+
 
 <br>
 
