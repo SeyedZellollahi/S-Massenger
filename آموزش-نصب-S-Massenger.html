@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>راهنمای نصب و راه‌اندازی S-Massenger</title>
+<style>
+/* فونت فارسی با FontFace API بارگذاری می‌شود (اسکریپت پایین head) */
+
+@page { size: 720px 1020px; margin: 0; }
+
+:root {
+  --c-primary:   #4338ca;
+  --c-primary-d: #3730a3;
+  --c-primary-l: #818cf8;
+  --c-bg:        #f6f7fd;
+  --c-card:      #eef0fa;
+  --c-stripe:    #f2f4fc;
+  --c-headfill:  #e3e6f8;
+  --c-border:    #dfe3f4;
+  --c-text:      #23264d;
+  --c-muted:     #5c628c;
+  --c-warn-t:    #7a5d0f;
+  --c-warn-bg:   #faf3e0;
+  --c-warn-brd:  #e8d9a8;
+}
+
+html, body {
+  margin: 0; padding: 0; width: 720px;
+  background: #f6f7fd;
+  color: var(--c-text);
+  font-family: 'Vazirmatn', 'DejaVu Sans', sans-serif;
+  font-size: 15.5px;
+  line-break: strict; word-break: normal; overflow-wrap: break-word;
+}
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #f6f7fd; }
+  body { transform-origin: top center; margin: 20px auto; box-shadow: 0 0 40px rgba(0,0,0,.4); }
+}
+
+/* ---------- جلد ---------- */
+.cover {
+  width: 720px; height: 1020px; box-sizing: border-box;
+  break-after: page; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 64px;
+  background:
+    radial-gradient(340px 340px at 88% 6%, rgba(129,140,248,.16), transparent 70%),
+    radial-gradient(420px 420px at 4% 96%, rgba(67,56,202,.10), transparent 70%),
+    var(--c-bg);
+}
+.cover .deco-circle {
+  position: absolute; top: -170px; left: -170px; width: 330px; height: 330px;
+  border-radius: 50%; border: 30px solid rgba(67,56,202,.07);
+}
+.cover .deco-grid {
+  position: absolute; top: 52px; right: 56px; width: 118px; height: 118px;
+  background-image: linear-gradient(var(--c-border) 1px, transparent 1px), linear-gradient(90deg, var(--c-border) 1px, transparent 1px);
+  background-size: 26px 26px; opacity: .75;
+}
+.cover .tag {
+  display: inline-block; align-self: flex-start;
+  background: var(--c-primary); color: #fff;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 1px;
+  padding: 7px 18px; border-radius: 99px; margin-bottom: 26px;
+}
+.cover h1 { font-size: 58px; font-weight: 800; line-height: 1.15; margin: 0; color: var(--c-primary); }
+.cover .subtitle { font-size: 21px; font-weight: 500; color: var(--c-muted); margin-top: 18px; line-height: 1.9; }
+.cover .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; max-width: 100%; }
+.cover .chip {
+  background: var(--c-card);
+  color: var(--c-primary-d); font-size: 13px; font-weight: 700;
+  padding: 9px 18px; border-radius: 99px;
+}
+.cover .divider { width: 0; height: 0; margin: 46px 0; }
+.cover .divider::after {
+  content: ''; display: block; width: 120px; height: 5px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-primary), var(--c-primary-l));
+}
+.cover .dev-card {
+  margin-top: 46px; background: #fff;
+  border-radius: 18px; padding: 24px 28px; box-shadow: 0 8px 30px rgba(55,48,163,.10);
+}
+.cover .dev-card .lbl { font-size: 12px; color: var(--c-muted); margin-bottom: 4px; }
+.cover .dev-card .val { font-size: 19px; font-weight: 800; color: var(--c-primary-d); direction: ltr; text-align: right; }
+.cover .edition {
+  position: absolute; bottom: 46px; right: 64px; left: 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px; color: var(--c-muted);
+}
+.cover .edition b { color: var(--c-primary-d); }
+
+/* ---------- بدنه ---------- */
+.main-content { padding: 56px 60px 44px 60px; }
+.chapter-header { break-after: avoid; break-inside: avoid; margin-top: 26px; }
+.chapter-header:first-child { margin-top: 0; }
+.section-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--c-primary-l); border: 1px solid var(--c-primary-l);
+  padding: 3px 12px; border-radius: 99px; margin-bottom: 10px;
+}
+.section-title { font-size: 25px; font-weight: 800; color: var(--c-primary-d); line-height: 1.4; }
+.divider { width: 0; height: 0; margin: 14px 0 18px; }
+.divider::after {
+  content: ''; display: block; width: 72px; height: 4px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-primary), var(--c-primary-l));
+}
+.body-text { font-size: 15.5px; line-height: 2.05; text-align: justify; color: var(--c-text); margin-bottom: 12px; }
+.body-text b { color: var(--c-primary-d); }
+.ltr { direction: ltr; unicode-bidi: embed; font-weight: 700; }
+code, .code {
+  direction: ltr; unicode-bidi: embed;
+  font-family: 'DejaVu Sans Mono', monospace; font-size: 12.5px;
+  background: var(--c-headfill); color: var(--c-primary-d);
+  padding: 2px 8px; border-radius: 6px; font-weight: 700;
+}
+.code-block {
+  direction: ltr; text-align: left;
+  background: #2e2b5f; color: #e6e8ff;
+  font-family: 'DejaVu Sans Mono', monospace; font-size: 12.5px; line-height: 1.85;
+  border-radius: 12px; padding: 16px 20px; margin: 12px 0;
+  break-inside: avoid; white-space: pre-wrap; word-break: break-all;
+}
+.code-block .cm { color: #a5b0ff; }
+
+/* ---------- اجزا ---------- */
+.card {
+  background: #fff; border: 1px solid var(--c-border);
+  border-inline-start: 3px solid var(--c-primary);
+  border-radius: 14px; padding: 16px 20px; margin-bottom: 14px;
+  break-inside: avoid;
+}
+.card .ttl { font-size: 15px; font-weight: 800; color: var(--c-primary-d); margin-bottom: 6px; }
+.card .bdy { font-size: 14px; line-height: 2; color: var(--c-text); text-align: justify; }
+.card.alt { border-inline-start-color: var(--c-primary-l); }
+
+.warn {
+  background: var(--c-warn-bg); border: 1px solid var(--c-warn-brd);
+  border-inline-start: 3px solid var(--c-warn-brd);
+  border-radius: 14px; padding: 14px 20px; margin: 12px 0 14px;
+  font-size: 14px; line-height: 2; color: var(--c-warn-t);
+  break-inside: avoid;
+}
+.warn b { font-weight: 800; }
+
+.step { display: flex; gap: 14px; margin-bottom: 14px; break-inside: avoid; }
+.step .num {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--c-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800; margin-top: 2px;
+}
+.step .st-body { flex: 1; min-width: 0; }
+.step .st-title { font-size: 15px; font-weight: 800; color: var(--c-primary-d); margin-bottom: 4px; }
+.step .st-text { font-size: 14px; line-height: 2; color: var(--c-text); text-align: justify; }
+
+table.tbl {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  font-size: 13.5px; background: #fff;
+  border: 1px solid var(--c-border); border-radius: 12px;
+  margin: 12px 0 14px; break-inside: avoid;
+}
+.tbl thead { display: table-header-group; }
+.tbl th {
+  background: var(--c-headfill); color: var(--c-primary-d);
+  font-size: 13px; font-weight: 800; padding: 10px 12px;
+  text-align: right; border-bottom: 1px solid var(--c-border);
+}
+.tbl td { padding: 9px 12px; border-bottom: 1px solid var(--c-border); line-height: 1.9; overflow-wrap: break-word; vertical-align: top; }
+.tbl tr:nth-child(even) td { background: var(--c-stripe); }
+.tbl tr { break-inside: avoid; }
+.tbl td .ltr, .tbl td code { font-size: 12px; }
+
+.flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; max-width: 100%; margin: 14px 0; break-inside: avoid; }
+.flow .node {
+  flex: 1 1 180px; min-width: 150px; max-width: 100%;
+  background: #fff; border: 1px solid var(--c-border); border-radius: 14px;
+  padding: 14px 16px; text-align: center;
+}
+.flow .node .nt { font-weight: 800; font-size: 14px; color: var(--c-primary-d); margin-bottom: 4px; }
+.flow .node .nd { font-size: 12px; color: var(--c-muted); line-height: 1.9; }
+.flow .node + .node::before { content: none; }
+
+.kpi-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; break-inside: avoid; }
+.kpi {
+  flex: 1 1 150px; min-width: 140px; max-width: 100%;
+  background: #fff; border: 1px solid var(--c-border); border-radius: 14px;
+  padding: 14px 16px;
+}
+.kpi .kv-num { font-size: 22px; font-weight: 800; color: var(--c-primary); }
+.kpi .kv-lbl { font-size: 12px; color: var(--c-muted); margin-top: 2px; line-height: 1.8; }
+
+ul.plain { margin: 8px 0 12px; padding-inline-start: 22px; }
+ul.plain li { font-size: 14.5px; line-height: 2.1; margin-bottom: 4px; break-inside: avoid; text-align: justify; }
+ul.plain li b { color: var(--c-primary-d); }
+
+/* ---------- پایان ---------- */
+.ending {
+  width: 720px; height: 1020px; box-sizing: border-box;
+  break-before: page; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background:
+    radial-gradient(380px 380px at 12% 10%, rgba(129,140,248,.14), transparent 70%),
+    radial-gradient(420px 420px at 90% 92%, rgba(67,56,202,.10), transparent 70%),
+    var(--c-bg);
+  text-align: center;
+}
+.ending .mark {
+  width: 92px; height: 92px; border-radius: 28px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-l));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 42px; font-weight: 800; margin-bottom: 26px;
+  box-shadow: 0 14px 44px rgba(67,56,202,.35);
+}
+.ending .big { font-size: 34px; font-weight: 800; color: var(--c-primary-d); }
+.ending .sub { font-size: 15px; color: var(--c-muted); margin-top: 14px; line-height: 2.1; max-width: 480px; }
+.ending .line { width: 0; height: 0; margin: 30px auto; }
+.ending .line::after {
+  content: ''; display: block; width: 110px; height: 4px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-primary), var(--c-primary-l));
+}
+.ending .dev { font-size: 16px; font-weight: 800; color: var(--c-primary-d); direction: ltr; }
+.ending .foot {
+  position: absolute; bottom: 46px; right: 64px; left: 64px;
+  border-top: 1px solid var(--c-border); padding-top: 16px;
+  font-size: 12px; color: var(--c-muted);
+}
+</style>
+<script>
+/* بارگذاری فونت Vazirmatn (۴ وزن) با FontFace API — html2pdf تا document.fonts.ready منتظر می‌ماند */
+(function () {
+  const load = (w, file) => {
+    const f = new FontFace('Vazirmatn', "url('fonts/Vazirmatn-" + file + ".ttf') format('truetype')", { weight: String(w), display: 'swap' });
+    document.fonts.add(f);
+    return f.load();
+  };
+  window.__fontsReady = Promise.all([load(400, 'Regular'), load(500, 'Medium'), load(700, 'Bold'), load(800, 'ExtraBold')]);
+})();
+</script>
+</head>
+<body>
+
+<!-- ================= جلد ================= -->
+<div class="cover">
+  <div class="deco-circle"></div>
+  <div class="deco-grid"></div>
+  <div class="tag">راهنمای نصب و راه‌اندازی</div>
+  <h1>S-Massenger</h1>
+  <div class="subtitle">پیام‌رسان امن با رمزنگاری سرتاسری روی پلن رایگان<br>Cloudflare Workers</div>
+  <div class="divider"></div>
+  <div class="chips">
+    <span class="chip">رمزنگاری سرتاسری E2E</span>
+    <span class="chip">چت خصوصی و گروهی</span>
+    <span class="chip">پیام تصویری، پاسخ و واکنش</span>
+    <span class="chip">ذخیره‌سازی Cloudflare KV</span>
+    <span class="chip">بدون هزینه — پلن رایگان</span>
+    <span class="chip">پنل مدیریت کامل</span>
+  </div>
+  <div class="dev-card">
+    <div class="lbl">توسعه‌دهنده</div>
+    <div class="val">SeyedZellollahi</div>
+    <div class="lbl" style="margin-top:10px">نسخه سند و نرم‌افزار</div>
+    <div class="val" style="font-size:15px">v1.2 — آذر ۱۴۰۵ / دسامبر ۲۰۲۶</div>
+  </div>
+  <div class="edition"><span><b>مستند رسمی نصبِ S-Massenger</b></span><span>فایل نصب: <span class="ltr" style="font-weight:700">_worker.js</span></span></div>
+</div>
+
+<!-- ================= بدنه ================= -->
+<div class="main-content">
+
+  <!-- فصل ۱ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۱</div>
+    <div class="section-title">معرفی S-Massenger</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    <b>S-Massenger</b> یک پیام‌رسان سبک، شیک و امن است که به‌صورت کامل روی <b>پلن رایگان Cloudflare Workers</b> اجرا می‌شود. کل سیستم فقط یک فایل است: فایل <span class="ltr">_worker.js</span> که هم سرور (API) و هم رابط کاربری کامل (HTML/CSS/JS) را در خود دارد و هیچ وابستگی خارجی، پایگاه‌داده پیچیده یا سرور جداگانه‌ای لازم ندارد. داده‌ها در سرویس <b>Cloudflare KV</b> ذخیره می‌شوند که در پلن رایگان نیز فعال است.
+  </div>
+  <div class="body-text">
+    مهم‌ترین ویژگی این پیام‌رسان، <b>رمزنگاری سرتاسری (E2E)</b> است: پیام شما در همان مرورگر با الگوریتم <span class="ltr">ECDH P-256</span> و <span class="ltr">AES-256-GCM</span> رمز می‌شود و سرور فقط «متن رمزشده» را ذخیره می‌کند. یعنی حتی مدیر سرور و خود Cloudflare هم نمی‌توانند محتوای گفتگوهای شما را بخوانند؛ کلیدها فقط روی دستگاه شما ساخته و نگهداری می‌شوند و رمز عبور شما هرگز به سرور ارسال نمی‌شود.
+  </div>
+  <div class="card">
+    <div class="ttl">امکانات اصلی نسخه ۱٫۱</div>
+    <div class="bdy">
+      چت خصوصی دو‌نفره و چت گروهی تا ۲۰ عضو با رمزنگاری گروهی جداگانه؛ ارسال تصویر فشرده‌شده و کاملاً رمزنگاری‌شده با ویرایشگر تصویر (چرخش، آینه، روشنایی، کنتراست، اشباع، گرمای کلاسیک و متن روی تصویر) و کپشن رمزنگاری‌شده؛ پاسخ به پیام و واکنش‌های ایموجی با دوبار ضربه؛ حذف پیام خود؛ مسدودسازی کاربر مزاحم؛ نشان «در حال نوشتن» و وضعیت واقعی «آنلاین»؛ پروفایل با نام و بیوگرافی؛ صفحه‌بندی تاریخچه پیام‌های قدیمی؛ جستجو درون گفتگو؛ موتور Auto Refresh PLUS با تازه‌سازی خودکار محیط چت هر ۷ ثانیه، دکمه تازه‌سازی دستی و ژست کشیدن به پایین؛ تیک ✓✓ خوانده‌شدهٔ واقعی؛ پیکر ایموجی؛ شخصی‌سازی کامل: ۱۰ پس‌زمینهٔ چت + تصویر سفارشی (فقط در مرورگر)، رنگ تأکیدی، اندازهٔ فونت و الگوی نقش‌دار؛ صدای طراحی‌شدهٔ جداگانه برای دریافت و ارسال؛ اعلان مرورگر با شمارنده در عنوان صفحه؛ تغییر رمز عبور با ابطال نشست‌های دیگر دستگاه‌ها، خروج از همه دستگاه‌ها و حذف حساب؛ حالت اقتصادی؛ ثبت‌نام فقط با کد دعوت؛ رابط فارسی راست‌به‌چپ با تم تیره و روشن شیشه‌ای؛ و پنل مدیریت کامل با آمار، مدیریت کاربران، کدهای دعوت، اعلان سراسری و پاک‌سازی.
+    </div>
+  </div>
+  <div class="body-text">
+    معماری سیستم به این سادگی است: مرورگر کاربر یک نسخه واحد از برنامه را از Worker می‌گیرد، همه رمزگذاری‌ها سمت مرورگر انجام می‌شود و Worker فقط درخواست‌های احراز‌هویت‌شده را به KV می‌نویسد و می‌خواند. این طراحی عمداً انتخاب شده تا هیچ قطعه پولی یا سرویس جانبی نیاز نباشد:
+  </div>
+  <div class="flow">
+    <div class="node"><div class="nt">مرورگر شما</div><div class="nd">ساخت کلیدها، رمزگذاری و رمزگشایی پیام‌ها، رابط کاربری</div></div>
+    <div class="node"><div class="nt">Cloudflare Worker</div><div class="nd">احراز هویت، API گفتگوها، پنل مدیریت — فقط متن رمز را جابه‌جا می‌کند</div></div>
+    <div class="node"><div class="nt">Cloudflare KV</div><div class="nd">ذخیره کاربران، نشست‌ها، کدهای دعوت و پیام‌های رمزشده</div></div>
+  </div>
+
+  <!-- فصل ۲ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۲</div>
+    <div class="section-title">محدودیت‌های پلن رایگان و بودجه‌بندی مصرف</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    پلن رایگان Cloudflare برای گروه‌های خانوادگی، دوستانه و تیم‌های کوچک کاملاً کافی است، اما سهمیه‌های روزانه‌ای دارد که باید بشناسید تا در مصرف دچار غافلگیری نشوید. جدول زیر مهم‌ترین این سهمیه‌ها و معنای عملی آن‌ها برای این پیام‌رسان است. نکته کلیدی این است که به‌ازای هر پیام، حدود دو «عملیات نوشتن KV» مصرف می‌شود (یک برای خود پیام و یک برای نشانگر آخرین فعالیت)، بنابراین بودجه نوشتن روزانه عملاً سقف تعداد پیام‌های روز است.
+  </div>
+  <table class="tbl">
+    <thead><tr><th style="width:34%">سهمیه پلن رایگان</th><th style="width:24%">مقدار</th><th style="width:42%">معنای عملی برای S-Massenger</th></tr></thead>
+    <tbody>
+      <tr><td>درخواست‌های Worker</td><td>۱۰۰٬۰۰۰ در روز</td><td>با پولینگ هوشمند، حدود ۱۰ تا ۲۰ کاربر فعال را راحت جواب می‌دهد</td></tr>
+      <tr><td>زمان CPU هر درخواست</td><td>۱۰ میلی‌ثانیه</td><td>کافی است؛ پردازش‌های سنگین (رمزنگاری) سمت مرورگر انجام می‌شود</td></tr>
+      <tr><td>خواندن KV</td><td>۱۰۰٬۰۰۰ در روز</td><td>هر پولینگ فقط چند خواندن دارد؛ عملاً گلوگاه نیست</td></tr>
+      <tr><td>نوشتن KV</td><td>۱٬۰۰۰ در روز</td><td>هر پیام ≈ ۲ نوشتن؛ یعنی حدود <b>۳۰۰ تا ۴۵۰ پیام در روز</b> + عملیات ورود/ثبت‌نام</td></tr>
+      <tr><td>حجم ذخیره‌سازی KV</td><td>۱ گیگابایت</td><td>میلیون‌ها پیام رمزشده؛ عملاً بی‌نهایت برای گروه کوچک</td></tr>
+      <tr><td>حجم فایل Worker</td><td>۱ مگابایت</td><td>فایل <span class="ltr">_worker.js</span> حدود ۱۳۰ کیلوبایت است؛ جای کافی باقی می‌ماند</td></tr>
+    </tbody>
+  </table>
+  <div class="body-text">
+    برای مدیریت مصرف، دو ابزار در اختیار شماست. اول <b>حالت اقتصادی</b>: با دکمه «⚡ عادی / 🔋 اقتصادی» در پایین نوار کناری، چرخهٔ Auto Refresh PLUS از ۷ ثانیه به ۱۵ ثانیه افزایش می‌یابد و تعداد درخواست‌ها تا چند برابر کم می‌شود. دوم رفتار هوشمند خودِ برنامه: وقتی تب مرورگر مخفی یا بی‌تمرکز است، چرخهٔ تازه‌سازی به ۳۰ ثانیه و در صورت خطا به‌تدریج عقب می‌رود و به‌محض بازگشت به برنامه، دریافت پیام‌ها فوراً از سر گرفته می‌شود. اگر انتظار فعالیت بالایی دارید، همین دو مکانیزم را به کاربران خود توضیح دهید.
+  </div>
+  <div class="warn"><b>توجه:</b> اگر سهمیه نوشتن روزانه KV تمام شود، ارسال پیام جدید تا پایان آن روز با خطا روبه‌رو می‌شود و پیام‌های قبلی سالم می‌مانند. این محدودیت مخصوص پلن رایگان است و با ارتقای پولی (۵ دلار در ماه) برداشته می‌شود؛ برای استفاده شخصی و گروه کوچک معمولاً به آن نیازی نخواهید داشت.</div>
+
+  <!-- فصل ۳ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۳</div>
+    <div class="section-title">پیش‌نیازها</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    برای راه‌اندازی به چیزی بیش از یک حساب رایگان Cloudflare و خودِ فایل نصب نیاز ندارید. قبل از شروع مطمئن شوید این سه مورد آماده است تا میانه کار نیمه‌کاره نماند. کل فرایند نصب با داشبورد وب انجام می‌شود و به نصب برنامه یا دانش برنامه‌نویسی نیاز ندارد؛ اگر خواستید از خط فرمان استفاده کنید، ابزار <span class="ltr">wrangler</span> هم گزینه است اما در این راهنما از مسیر گرافیکی می‌رویم.
+  </div>
+  <div class="card"><div class="ttl">۱) حساب رایگان Cloudflare</div><div class="bdy">در نشانی <span class="ltr">dash.cloudflare.com</span> ثبت‌نام کنید یا وارد شوید. کارت بانکی لازم نیست؛ پلن رایگان بدون پرداخت فعال می‌شود.</div></div>
+  <div class="card alt"><div class="ttl">۲) فایل <span class="ltr" style="direction:ltr">_worker.js</span></div><div class="bdy">فایل کامل تحویل‌شده همراه این راهنما. حجم آن حدود ۱۳۰ کیلوبایت است و باید عیناً و کامل Paste شود؛ نه چیزی کم و نه چیزی زیاد.</div></div>
+  <div class="card"><div class="ttl">۳) یک مرورگر به‌روز</div><div class="bdy">کروم، اوج، فایرفاکس یا اج جدید. رابط کاربری و رمزنگاری سرتاسری به WebCrypto نیاز دارند که در همه مرورگرهای مدرن موجود است.</div></div>
+  <div class="body-text">
+    یک <b>دامنه اختصاصی</b> اختیاری است. Worker به‌صورت پیش‌فرض نشانی رایگان <span class="ltr">*.workers.dev</span> می‌گیرد که برای استفاده معمولی کاملاً کافی است. اگر بعداً خواستید نشانی برند خودتان را بدهید، در تب Domains و Routes همان Worker می‌توانید دامنه‌ای که روی همان حساب Cloudflare فعال است را متصل کنید؛ این مرحله روی نصب هیچ تأثیری ندارد.
+  </div>
+  <!-- فصل ۴ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۴</div>
+    <div class="section-title">نصب گام‌به‌گام روی Cloudflare Workers</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    این فصل مسیر اصلی نصب است و حدود ده دقیقه از وقت شما را می‌گیرد. ترتیب گام‌ها مهم است؛ مخصوصاً گام ساخت و اتصال KV که اگر جا بماند، برنامه بالا نمی‌آید. بعد از هر گام Deploy مربوطه را فراموش نکنید تا تغییرات روی Worker واقعی اعمال شود.
+  </div>
+
+  <div class="step">
+    <div class="num">۱</div>
+    <div class="st-body">
+      <div class="st-title">ساخت Worker جدید</div>
+      <div class="st-text">در داشبورد Cloudflare از منوی کناری <b>Compute (Workers) ← Workers &amp; Pages</b> را باز کنید و روی <b>Create application</b> و سپس <b>Create Worker</b> بزنید. یک نام انتخاب کنید (مثلاً <code>seyed-massenger</code>) — این نام بخشی از نشانی رایگان شما می‌شود. روی گزینه <b>Deploy</b> بزنید تا Worker نمونه «Hello World» ساخته شود؛ فعلاً محتوای آن اهمیتی ندارد چون در گام بعد جایگزین می‌کنیم.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="num">۲</div>
+    <div class="st-body">
+      <div class="st-title">چسباندن کد پیام‌رسان</div>
+      <div class="st-text">در صفحه Worker روی <b>Edit code</b> بزنید تا ویرایشگر آنلاین باز شود. همه کد پیش‌فرض را انتخاب و حذف کنید (با <span class="ltr">Ctrl+A</span> سپس Delete) و کل محتوای فایل <span class="ltr">_worker.js</span> را Paste کنید. سپس دکمه <b>Deploy</b> بالا سمت راست را بزنید. بعد از انتشار پیام موفقیت deployment را می‌بینید.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="num">۳</div>
+    <div class="st-body">
+      <div class="st-title">تغییر کد راه‌اندازی (مهم‌ترین گام امنیتی)</div>
+      <div class="st-text">در همان ویرایشگر، تقریباً در ابتدای فایل این خط را پیدا کنید و مقدار آن را به یک عبارت طولانی و مخصوص خودتان تغییر دهید؛ این کد همان «کد راه‌اندازی» است که فقط شما باید آن را بدانید:</div>
+      <div class="code-block"><span class="cm">// قبل از Deploy حتماً تغییر دهید:</span>
+const DEFAULT_SETUP_CODE = 'SM-SETUP-2026-CHANGE-ME';
+<span class="cm">// مثال مقدار امن:</span>
+const DEFAULT_SETUP_CODE = 'SM-2026-x7Kp9QwT-MY-COMPANY';</div>
+      <div class="st-text">هرکس با این کد ثبت‌نام کند <b>مدیر</b> می‌شود (حداکثر ۳ حساب اول). بعد از ساخت حساب مدیرتان، این کد عملاً بی‌اثر می‌شود مگر برای مدیرهای بعدی؛ برای امنیت بیشتر می‌توانید پس از راه‌اندازی، مقدارش را دوباره عوض کنید و Deploy بزنید. راه جایگزین، تعریف متغیر محیطی <span class="ltr">ADMIN_SETUP_CODE</span> در تب Settings ← Variables and Secrets است که در آن صورت مقدار داخل فایل نادیده گرفته می‌شود.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="num">۴</div>
+    <div class="st-body">
+      <div class="st-title">ساخت فضای ذخیره‌سازی KV</div>
+      <div class="st-text">از منوی کناری داشبورد <b>Storage &amp; Databases ← KV</b> را باز کنید و <b>Create namespace</b> بزنید. برای نام، <code>seyed-massenger-kv</code> را پیشنهاد می‌کنیم اما نام دلخواه هم اشکالی ندارد؛ مهم فقط نامی است که در گام بعد به متغیر متصل می‌کنیم.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="num">۵</div>
+    <div class="st-body">
+      <div class="st-title">اتصال KV به Worker با نام دقیق KV</div>
+      <div class="st-text">به Worker خود برگردید و <b>Settings ← Bindings</b> را باز کنید. روی <b>Add</b> بزنید و نوع <b>KV Namespace</b> را انتخاب کنید. در فیلد <b>Variable name</b> دقیقاً و فقط <code>KV</code> بنویسید (با حروف بزرگ انگلیسی — کد برنامه با همین نام به ذخیره‌سازی نگاه می‌کند) و در فیلد دوم همان فضای <b>seyed-massenger-kv</b> را انتخاب کنید. با <b>Deploy</b> ذخیره کنید.</div>
+    </div>
+  </div>
+  <div class="warn"><b>خطای رایج:</b> اگر اتصال KV را نسازید یا نام متغیر را چیزی غیر از <code>KV</code> بگذارید، برنامه با پیام «اتصال KV تنظیم نشده است؛ یک KV Namespace با نام متغیر KV متصل کنید» بالا نمی‌آید. این طبیعی‌ترین خطای نصب است و با انجام درست گام ۵ کاملاً رفع می‌شود.</div>
+  <div class="step">
+    <div class="num">۶</div>
+    <div class="st-body">
+      <div class="st-title">باز کردن پیام‌رسان</div>
+      <div class="st-text">به <b>Workers &amp; Pages ← Worker شما</b> برگردید و نشانی زیر عبارت <b>Visit</b> را باز کنید؛ چیزی شبیه <span class="ltr">https://s-massenger.YOUR-NAME.workers.dev</span> است. باید صفحه ورود شیشه‌ای با لوگوی حباب‌دار و نام «S-Massenger» را ببینید. تبریک — نصب تمام شد و از این‌جا به بعد فقط راه‌اندازی و استفاده باقی است.</div>
+    </div>
+  </div>
+
+  <!-- فصل ۵ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۵</div>
+    <div class="section-title">راه‌اندازی اولیه و پنل مدیریت</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    اولین نفری که با کد راه‌اندازی ثبت‌نام می‌کند، به‌طور خودکار مدیر سیستم می‌شود. در صفحه ورود روی تب «ثبت‌نام» بزنید، در فیلد کد دعوت همان <b>کد راه‌اندازی</b> را وارد کنید، یک نام کاربری انگلیسی کوچک (۳ تا ۲۰ کاراکتر از حروف، عدد و زیرخط)، نام نمایشی فارسی و رمز عبور دست‌کم ۸ کاراکتری بگذارید و ثبت‌نام را بزنید. در همین لحظه مرورگر شما هم کلیدهای رمزنگاری را می‌سازد و کلید خصوصی را با رمز خودتان رمز کرده و در همین مرورگر ذخیره می‌کند؛ پس از این‌جا برای خواندن پیام‌ها در این مرورگر، رمزتان معنای واقعی پیدا می‌کند.
+  </div>
+  <div class="body-text">
+    برای ورود به پنل مدیریت، دکمه «🛡 پنل مدیریت» در پایین نوار کناری را بزنید یا مستقیم نشانی <span class="ltr">/admin</span> بعد از نشانی سرور را باز کنید. پنل شامل شش بخش است که همه از همان صفحه در دسترس‌اند:
+  </div>
+  <div class="card"><div class="ttl">آمار و اعلان سراسری</div><div class="bdy">کارت‌های بالا تعداد کاربران، مدیرها، گروه‌ها، پیام‌های ذخیره‌شده، کدهای دعوت و نشست‌های فعال را نشان می‌دهند. در همین بخش می‌توانید متن <b>اعلان مدیر</b> را بنویسید تا بالای برنامه برای همه کاربران نمایش داده شود (مثلاً «ساعت ۲۲ نسخه جدید نصب می‌شود»)، نام سرور را عوض کنید یا سقف طول پیام را تنظیم کنید.</div></div>
+  <div class="card alt"><div class="ttl">کدهای دعوت — تنها راه ثبت‌نام</div><div class="bdy">ثبت‌نام بدون کد دعوت ممکن نیست. برای هر نفر یا هر گروهی از دوستان، یک کد با «ظرفیت» بسازید: ظرفیت ۵ یعنی پنج نفر می‌توانند با همین یک کد ثبت‌نام کنند. «انقضا» بر حسب روز است و عدد ۰ یعنی بی‌نهایت. کد ساخته‌شده بلافاصله در کلیپ‌بورد کپی می‌شود و در جدول پایین می‌توانید وضعیت و استفاده‌کننده هر کد را ببینید یا کد را باطل کنید.</div></div>
+  <div class="card"><div class="ttl">کاربران و گفتگوها</div><div class="bdy">در بخش کاربران می‌توانید حساب‌ها را <b>مسدود</b> کنید، کاربر را <b>ارتقا به مدیر</b> بدهید یا حساب را حذف کنید (حذف حساب، پیام‌های قبلی را پاک نمی‌کند و فقط مانع ورود می‌شود). در بخش گفتگوها فقط <b>متادیتا</b> — فرستنده، زمان و نمونه متن رمز — دیده می‌شود؛ مدیر محتوای پیام‌ها را به هیچ شکلی نمی‌تواند بخواند و اگر لازم شد می‌تواند کل یک گفتگو را حذف کند.</div></div>
+  <div class="warn"><b>منطقه خطر:</b> گزینه «پاک‌سازی کامل سرور» همه کاربران، گروه‌ها، پیام‌ها و کدهای دعوت را برای همیشه حذف می‌کند و برای تأیید باید عبارت <span class="ltr">YES-DELETE-ALL</span> را تایپ کنید. این ابزار برای شروع تازه است و برگشتی ندارد؛ قبل از استفاده از آن مطمئن شوید واقعاً همه‌چیز را می‌خواهید پاک کنید.</div>
+
+  <!-- فصل ۶ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۶</div>
+    <div class="section-title">ثبت‌نام کاربران و استفاده روزمره</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    کافی است کد دعوت را برای دوستانتان بفرستید (پیام، ایمیل یا هر مسیر دیگر). آن‌ها در صفحه ثبت‌نام، کد، نام کاربری انگلیسی، نام نمایشی و رمز را وارد می‌کنند و بلافاصله به پیام‌رسان راه پیدا می‌کنند. برای شروع گفتگوی خصوصی، دکمه «گفتگوی جدید» را بزنید و نام کاربری یا نام نمایشی طرف مقابل را جستجو کنید؛ برای گفتگوی گروهی، دکمه «گروه جدید» را بزنید، گروه را نام‌گذاری کنید و اعضا را اضافه نمایید. سازنده گروه می‌تواند اعضا را اخراج یا گروه را حذف کند و هر عضو می‌تواند شخص دیگری را به گروه اضافه کند یا خودش خارج شود.
+  </div>
+  <div class="body-text">
+    چیدمان برنامه ساده است: ستون کناری فهرست گفتگوها با نشان خوانده‌نشده و زمان نسبی («۵ دقیقه پیش»)، بخش اصلی گفتگوی باز با حباب‌های تمایز‌گذاری‌شده و جداکننده تاریخ، و پایین صفحه محل نوشتن پیام — کلید <span class="ltr">Enter</span> ارسال می‌کند و <span class="ltr">Shift+Enter</span> خط جدید می‌دهد. دکمه هلال ماه بالا سمت نوار کناری، بین تم تیره و روشن جابه‌جا می‌شود و انتخاب شما برای دفعات بعد هم ذخیره می‌ماند. آواتار هر کاربر از حرف اول نام نمایشی‌اش با یک رنگ اختصاصی ساخته می‌شود تا شناخت اعضا سریع باشد.
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kv-num">🔐</div><div class="kv-lbl">کلیدها فقط در مرورگر شما ساخته و ذخیره می‌شوند</div></div>
+    <div class="kpi"><div class="kv-num">⏱</div><div class="kv-lbl">Auto Refresh PLUS: تازه‌سازی خودکار محیط چت هر ۷ ثانیه (حالت اقتصادی ۱۵ ثانیه)</div></div>
+    <div class="kpi"><div class="kv-num">👥</div><div class="kv-lbl">گروه‌ها تا ۲۰ عضو با کلید مشترک رمزنگاری‌شده</div></div>
+    <div class="kpi"><div class="kv-num">🔔</div><div class="kv-lbl">اعلان مدیر و نشان خوانده‌نشده برای هر گفتگو</div></div>
+  </div>
+  <div class="body-text">
+    یک نکته مهم درباره «رمز دوم» استفاده مجدد است: بعد از بستن کامل مرورگر، برای حفاظت بیشتر، کلید خصوصی شما قفل می‌شود و بار اول که برنامه را باز کنید، پنجره‌ای «ورود رمز برای رمزگشایی پیام‌ها» رمزتان را می‌خواهد. این همان رمز اصلی حساب است و فقط برای بازکردن قفل کلید روی همین دستگاه استفاده می‌شود. اگر در چند تب هم‌زمان فعال باشید فقط یک‌بار کافی است و تا بسته‌شدن کامل مرورگر دوباره پرسیده نمی‌شود.
+  <div class="body-text">
+    نگارش فعلی یک <b>پنل تنظیمات</b> کامل هم دارد (دکمه چرخ‌دنده بالای نوار کناری): ویرایش نام نمایشی و بیوگرافی، فعال‌کردن <b>اعلان مرورگر</b> (وقتی تب مخفی است، پیام جدید به‌صورت اعلان سیستم می‌آید و شمارنده خوانده‌نشده در عنوان صفحه دیده می‌شود)، <b>صدای پیام</b>، حالت اقتصادی، <b>تغییر رمز عبور</b> (که به‌طور خودکار نشست‌های سایر دستگاه‌ها را باطل می‌کند و کلید رمزنگاری شما با رمز جدید دوباره قفل می‌شود)، <b>خروج از همه دستگاه‌ها</b> و در صورت نیاز <b>حذف کامل حساب</b>. برای دیدن مشخصات هر کاربر هم کافی است از هدر گفتگو یا فهرست اعضای گروه روی او بزنید؛ از همان‌جا می‌توانید کاربر مزاحم را <b>مسدود</b> کنید تا دیگر نتواند به شما پیام بفرستد.
+  </div>
+  </div>
+  <!-- فصل ۷ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۷</div>
+    <div class="section-title">روش جایگزین: اجرا روی Cloudflare Pages</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    فایل <span class="ltr">_worker.js</span> دقیقاً به همین شکل روی <b>Cloudflare Pages</b> با حالت «advanced mode» هم اجرا می‌شود؛ یعنی اگر ترجیح بدهید پروژه‌تان زیر سرویس Pages باشد، نیازی به هیچ تغییر کدی نیست. مسیر کوتاهش این است: در <b>Workers &amp; Pages ← Create application ← Pages ← Upload assets</b> یک پروژه بسازید. دو فایل را آپلود کنید: یک <span class="ltr">index.html</span> خیلی ساده (مثلاً فقط یک خط متن) و خود <span class="ltr">_worker.js</span>، سپس پروژه را Deploy کنید. در پایان، <b>Settings ← Bindings</b> پروژه Pages را باز کنید و دقیقاً مثل گام ۵ فصل قبل، یک اتصال <b>KV Namespace</b> با نام متغیر <code>KV</code> بسازید و Deploy را بزنید.
+  </div>
+  <div class="body-text">
+    متغیر محیطی <span class="ltr">ADMIN_SETUP_CODE</span> هم در Pages مثل Workers از تب Settings ← Variables و Secrets تعریف می‌شود. تنها تفاوت رفتاری این است که در Pages، فایل <span class="ltr">_worker.js</span> همه مسیرها را کنترل می‌کند و فایل <span class="ltr">index.html</span> در عمل هرگز نمایش داده نمی‌شود؛ فقط به‌عنوان دارایی اولیه پروژه لازم است. اگر بعداً خواستید از Pages به Workers مهاجرت کنید یا برعکس، همان فایل واحد را کپی کنید و KV Namespace مشترک را وصل کنید — همه داده‌ها دست‌نخورده می‌مانند.
+  </div>
+
+  <!-- فصل ۸ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۸</div>
+    <div class="section-title">عیب‌یابی مسائل رایج</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    تقریباً همه مشکلات گزارش‌شده از یکی از شش حالت جدول زیر است. قبل از جستجوی بیشتر، این جدول را از بالا به پایین مرور کنید؛ در اکثر موارد علت و راه‌حل در یک سطر مشخص شده است. اگر مشکل پایدار ماند، متن خطا را دقیق بخوانید — پیام‌های خطای این پیام‌رسان عمداً فارسی و گویا نوشته شده‌اند و معمولاً خودشان راه‌حل را می‌گویند.
+
+  <div class="card"><div class="ttl">سه چک سریع قبل از هر پیگیری</div><div class="bdy">در بیشتر مواقع مشکل با این سه پرسش پیدا می‌شود: آیا بعد از آخرین تغییر کد، دکمه Deploy را زده‌اید؟ آیا در تنظیمات Worker، اتصال KV با نام متغیر دقیق <code>KV</code> وجود دارد؟ و اگر مشکل ثبت‌نام یا مدیر شدن است، آیا کد راه‌اندازی را همان‌طور که در فایل تعریف کرده‌اید و بدون کم و زیاد وارد کرده‌اید؟ در تجربه، بیشترِ گره‌ها از همین سه نقطه باز می‌شود.</div></div>
+  <div class="card alt"><div class="ttl">پیام خطا را کامل و تا انتها بخوانید</div><div class="bdy">پیام‌های خطای این پیام‌رسان به‌صورت عمدی فارسی، کوتاه و راهنما نوشته شده‌اند؛ مثلاً «اتصال KV تنظیم نشده است» دقیقاً نام متغیر موردنیاز را ذکر می‌کند و عبارت «ظرفیت آن تمام شده» خودِ راه‌حل را می‌گوید. اگر برای پیگیری از کسی کمک می‌گیرید، متن کامل خطا را بی‌کم‌وکاست بفرستید، نه خلاصه‌ای از آن را.</div></div>
+  <div class="card"><div class="ttl">بررسی فنی با ابزار توسعه‌دهنده مرورگر</div><div class="bdy">اگر راحت هستید با کلید <span class="ltr">F12</span> ابزار توسعه‌دهنده را باز کنید: در تب Console خطاهای جاوااسکریپت و در تب Network درخواست‌های قرمز را ببینید؛ با زدن روی درخواست مشکل‌دار، پاسخ JSON و کد وضعیت (مثل ۴۰۱ یا ۵۰۰) خوانده می‌شود. لاگ زنده Worker هم از مسیر داشبورد <b>Workers ← Worker شما ← Logs</b> خطاهای سمت سرور را نشان می‌دهد.</div></div>
+  </div>
+  <table class="tbl flow-split">
+    <thead><tr><th style="width:34%">نشانه یا خطا</th><th style="width:26%">علت رایج</th><th style="width:40%">راه‌حل</th></tr></thead>
+    <tbody>
+      <tr><td>خطای ۱۱۰۱ یا «اتصال KV تنظیم نشده است»</td><td>اتصال KV ساخته یا وصل نشده</td><td>گام ۵ فصل ۴ را با نام متغیر دقیق <code>KV</code> انجام دهید و Deploy کنید</td></tr>
+      <tr><td>«کد دعوت نامعتبر است یا ظرفیت آن تمام شده»</td><td>ظرفیت کد تمام شده یا باطل شده</td><td>در پنل مدیریت کد جدیدی با ظرفیت کافی بسازید؛ به بزرگی حروف کد دقت کنید</td></tr>
+      <tr><td>«این نام کاربری قبلاً ثبت شده است»</td><td>نام تکراری</td><td>نام کاربری دیگری انتخاب کنید؛ نام‌ها در سرور یکتا هستند</td></tr>
+      <tr><td>پیام‌ها به‌صورت «پیام رمزنگاری‌شده — کلید آن نزد شماست» نمایش داده می‌شوند</td><td>ورود با حساب در مرورگر/دستگاهی دیگر</td><td>پنجره «ورود رمز برای رمزگشایی» را با رمز خود باز کنید؛ در مرورگر تازه، پیام‌های قدیمی قابل رمزگشایی نیستند (فصل ۹)</td></tr>
+      <tr><td>ارسال پیام با خطا متوقف می‌شود (وسط روز)</td><td>سهمیه ۱٬۰۰۰ نوشتن روزانه KV تمام شده</td><td>تا فردا صبر کنید یا حالت اقتصادی را فعال نگه دارید؛ ارتقای پلن محدودیت را برمی‌دارد</td></tr>
+      <tr><td>دریافت پیام‌ها تأخیر دارد</td><td>تب مخفی است یا حالت اقتصادی روشن است</td><td>تب را فعال کنید؛ در حالت اقتصادی فاصله بررسی ۱۵ ثانیه و در تب مخفی ۳۰ ثانیه است</td></tr>
+      <tr><td>صفحه ورود اصلاً باز نمی‌شود یا خطای عمومی می‌دهد</td><td>کد ناقص Paste شده یا Deploy انجام نشده</td><td>مجدداً Edit code را باز کنید و کل فایل را یک‌جا Paste و Deploy کنید</td></tr>
+      <tr><td>پس از نصب، پیام‌ها برای دو طرف درست است ولی برای نفر سوم قفل است</td><td>رفتار طبیعی E2E</td><td>مشکل نیست؛ هر عضو گروه باید با حساب و مرورگر خودش عضو شده باشد تا کلید گروه را داشته باشد</td></tr>
+    </tbody>
+  </table>
+
+  <!-- فصل ۹ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۹</div>
+    <div class="section-title">سؤالات متداول</div>
+    <div class="divider"></div>
+  </div>
+  <div class="card"><div class="ttl">آیا مدیر یا Cloudflare می‌توانند پیام‌های ما را بخوانند؟</div><div class="bdy">نه. متن پیام پیش از خروج از مرورگر با کلیدی رمز می‌شود که فقط دو طرف گفتگو از آن خبر دارند و روی سرور هم هرگز ذخیره نمی‌شود. در پنل مدیریت فقط زمان، فرستنده و یک نمونه از متن رمزشده (دنباله‌ای از کاراکترهای بی‌معنی) دیده می‌شود. البته «چه کسی، چه زمانی، به چه گفتگویی پیام داده» از متادیتا قابل مشاهده است — این رفتار اکثر پیام‌رسان‌های E2E است.</div></div>
+  <div class="card alt"><div class="ttl">اگر مرورگر یا دستگاه عوض کنم چه می‌شود؟</div><div class="bdy">کلید خصوصی شما در حافظه محلی همان مرورگری ذخیره شده که در آن ثبت‌نام کرده‌اید. اگر با همان حساب در مرورگر دیگری وارد شوید، پیام‌های «جدیدِ بعد از ورود» قابل استفاده خواهند بود اما پیام‌های قدیمی با کلید قبلی رمز شده‌اند و در دستگاه جدید به‌صورت قفل‌دار دیده می‌شوند. برای استفاده روزمره، همان مرورگر اصلی‌تان را نگه دارید یا حساب جدیدی با همان نام نمایشی بسازید. این سادگیِ عمدی است تا پیچیدگی انتقال کلید به نصب اولیه اضافه نشود.</div></div>
+  <div class="card"><div class="ttl">از داده‌هایم نسخه پشتیبان داریم؟</div><div class="bdy">داده‌ها داخل KV باقی می‌مانند تا خودتان حذفشان کنید. اگر نسخه پشتیبان می‌خواهید، از داشبورد Cloudflare در صفحه همان KV Namespace می‌توانید کلیدها و مقادیر را مرور و به‌صورت دستی خروجی بگیرید؛ محتوای پیام‌ها در خروجی هم رمز است و بدون کلید طرفین قابل خواندن نیست — که یعنی بکاپ گرفتن خط امنیتی اضافه‌ای هم ایجاد می‌کند.</div></div>
+  <div class="card alt"><div class="ttl">چند نفر می‌توانند استفاده کنند؟ سطح امنیت دقیقاً چقدر است؟</div><div class="bdy">با سهمیه‌های پلن رایگان، عملاً برای یک گروه ۱۰ تا ۲۰ نفره با استفاده معقول طراحی شده است. در سطح رمزنگاری، الگوریتم‌ها استاندارد و امروزی‌اند (ECDH روی منحنی P-256 و AES-GCM ۲۵۶ بیتی — همان خانواده‌ای که پیام‌رسان‌های شناخته‌شده استفاده می‌کنند)، اما این پروژه «پیاده‌سازی آموزشی و دوستانه» است و از پروتکل‌های پیچیده‌تری مثل Double Ratchet و مخفی‌سازی متادیتا که در پیام‌رسان‌های حرفه‌ای وجود دارد، بی‌بهره است؛ برای مکاتبات حساس سازمانی از ابزارهای ممیزی‌شده استفاده کنید.</div></div>
+  <div class="card"><div class="ttl">می‌توانم ظاهر یا نام را شخصی‌سازی کنم؟</div><div class="bdy">بله. نام سرور بدون کدنویسی از پنل مدیریت تغییر می‌کند و برای همه کاربران همان لحظه اعمال می‌شود. رنگ‌ها و فاصله‌ها هم در ابتدای بخش CSS داخل فایل <span class="ltr">_worker.js</span> با متغیرهایی مثل <span class="ltr">--acc1</span> و <span class="ltr">--acc2</span> مشخص شده‌اند؛ دو مقدار رنگ بنفش‌آبی را عوض کنید تا کل هویت بصری تغییر کند و دوباره Deploy بزنید.</div></div>
+
+  <!-- فصل ۱۰ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۱۰</div>
+    <div class="section-title">نکات امنیتی و مشخصات فنی</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    سه عادت کوچک، امنیت نصب شما را چند برابر می‌کند. اول، بعد از راه‌اندازی، کد راه‌اندازی را عوض کنید یا مقدارش را به عبارت نامعلومی تغییر دهید تا کسی جز شما نتواند حساب مدیر بسازد. دوم، کدهای دعوت را با ظرفیت کم و انقضای کوتاه بسازید و کدهای بی‌استفاده را باطل کنید — جدول کدها در پنل وضعیت هر کد را نشان می‌دهد. سوم، رمز عبور بلند و یکتا انتخاب کنید؛ رمز شما در مرورگر با <span class="ltr">PBKDF2-SHA256</span> با ۱۵۰ هزار دور به اثر انگشت تبدیل می‌شود و فقط اثر آن به سرور می‌رود، اما رمز کوتاه همچنان قابل حدس است.
+  </div>
+  <div class="body-text">
+    درباره رفتارهای امنیتی برنامه هم بخوانید تا با انتظار درست از آن استفاده کنید: نشست‌ها ۳۰ روز اعتبار دارند و خروج، نشست سمت سرور را باطل می‌کند؛ کلید خصوصی روی دستگاه با کلیدی مشتق‌شده از رمز شما رمز شده و در حافظه محلی می‌ماند؛ همه ورودی‌های نمایش‌داده‌شده در رابط کاربری به‌صورت متن ایمن رندر می‌شوند تا حملات تزریق HTML ممکن نباشد؛ و پاسخ‌های سرور با هدرهای حفاظتی مانند <span class="ltr">X-Frame-Options</span> و سیاست امنیت محتوا ارسال می‌شوند. جدول زیر خلاصه فنی را یک‌جا جمع می‌کند تا مرجع سریع شما باشد.
+  </div>
+  <table class="tbl flow-split">
+    <thead><tr><th style="width:40%">مشخصه</th><th style="width:60%">مقدار در نسخه ۱٫۱</th></tr></thead>
+    <tbody>
+      <tr><td>رمزنگاری گفتگوی خصوصی</td><td><span class="ltr">ECDH P-256</span> (کلید مشترک) + <span class="ltr">AES-256-GCM</span></td></tr>
+      <tr><td>رمزنگاری گروهی</td><td>کلید تصادفی ۲۵۶ بیتی برای گروه، بسته‌بندی‌شده برای هر عضو با ECDH</td></tr>
+      <tr><td>مشتق‌سازی از رمز عبور</td><td><span class="ltr">PBKDF2-SHA256</span>، ۱۵۰٬۰۰۰ دور، جدا برای اثر انگشت ورود و قفل کلید</td></tr>
+      <tr><td>اعتبار نشست ورود</td><td>۳۰ روز — خروج، نشست را فوراً باطل می‌کند</td></tr>
+      <tr><td>حداکثر طول هر پیام</td><td>۸٬۰۰۰ کاراکتر رمز (قابل تنظیم تا ۱۶٬۰۰۰ از پنل)</td></tr>
+      <tr><td>ظرفیت گروه</td><td>حداکثر ۲۰ عضو؛ افزودن عضو توسط هر عضو، اخراج فقط توسط سازنده</td></tr>
+      <tr><td>مدیران</td><td>حداکثر ۳ حساب با کد راه‌اندازی؛ سپس ارتقا از پنل</td></tr>
+      <tr><td>فاصله پولینگ</td><td>تطبیقی: ۳ تا ۴٫۵ ثانیه در گفتگوی فعال، تا ۲۸ ثانیه در فهرست، ۳۰+ ثانیه در تب مخفی؛ حالت اقتصادی ۱۵ ثانیه</td></tr>
+      <tr><td>پیام تصویری</td><td>فشرده‌سازی خودکار تا ۱۰۲۴ پیکسل و رمزنگاری کامل؛ سقف ~۱۱۸ کیلوبایت پس از رمز</td></tr>
+      <tr><td>محافظت ورود</td><td>قفل خودکار حساب پس از ۵ ورود ناموفق (۱۰ دقیقه) + اثر انگشت رمز با PBKDF2</td></tr>
+      <tr><td>ترتیب پیام‌ها</td><td>زمان پیام به‌ازای هر گفتگو یکتا و صعودی است؛ ترتیب هرگز جابه‌جا نمی‌شود</td></tr>
+      <tr><td>حداقل نسخه‌های سازگار</td><td>کروم ۹۰+، اپرا ۷۵+، فایرفاکس ۹۰+، اج ۹۰+ (نیازمند WebCrypto)</td></tr>
+    </tbody>
+  </table>
+  <div class="body-text">
+    این پروژه با روحیه نرم‌افزار آزاد و آموزشی ساخته شده؛ هر تغییر و بازنشر آن برای استفاده شخصی آزاد است و اگر نام سازنده را در پانویس نگه دارید، از شما ممنون خواهد بود. حالا که تا انتهای این راهنما آمده‌اید، فایل <span class="ltr">_worker.js</span> را روی حساب خود نصب کنید، اولین حساب مدیر را بسازید و لینک پیام‌رسان اختصاصی‌تان را برای دوستانتان بفرستید — از این‌جا به بعد، همه‌چیز از پنل مدیریت در دسترس شماست.
+  </div>
+
+  <!-- فصل ۱۱ -->
+  <div class="chapter-header">
+    <div class="section-tag">فصل ۱۱</div>
+    <div class="section-title">مهندسی پایداری و بهینه‌سازی‌های نگارش ۱٫۱</div>
+    <div class="divider"></div>
+  </div>
+  <div class="body-text">
+    نگارش ۱٫۰ نتیجه بازبینی مهندسی کامل نگارش قبلی است: تمام مسیرهای سرور از نو نوشته شده‌اند تا در برابر هم‌نویسی هم‌زمان مقاوم باشند، بودجه درخواست‌های داخلی پلن رایگان (۵۰ subrequest در هر درخواست) در همه مسیرها رعایت شود، و پیام‌ها به‌ازای هر گفتگو زمانِ یکتا و صعودی بگیرند تا ترتیبشان هرگز جابه‌جا نشود. کاربران بیشترین حس را در همین چیزها می‌گیرند: تصاویر رمزنگاری‌شده، پاسخ با نقل‌قول، واکنش ایموجی، حذف پیام، مسدودسازی، نشان تایپینگ و حضور تقریبی، پروفایل، جستجو درون گفتگو، اعلان مرورگر و پنل تنظیمات کامل.
+  </div>
+  <div class="body-text">
+    در سمت پایداری، چند تغییر مهم پشت صحنه انجام شده که ارزش دانستن دارد: ثبت‌نام و مصرف کد دعوت اکنون «اتمیک» است و دو ثبت‌نام هم‌زمان دیگر نمی‌توانند یک کد را دوبار مصرف کنند؛ ورود با رمز اشتباه پس از پنج تلاش حساب را ده دقیقه قفل می‌کند تا حمله Brute-Force بی‌اثر شود؛ نشست‌ها پیش از انقضا خودکار تمدید می‌شوند تا کاربران فعال ناگهان بیرون پرت نشوند؛ و همه مسیرهای نوشتن، درخواست‌های هم‌مبدأ را بررسی می‌کنند. اگر از نسخه قبل ارتقا می‌دهید، بخش «نکته ارتقا» انتهای همین فصل را حتماً بخوانید.
+  </div>
+  <table class="tbl flow-split">
+    <thead><tr><th style="width:36%">بهبود یا قابلیت</th><th style="width:64%">توضیح</th></tr></thead>
+    <tbody>
+      <tr><td>پیام تصویری رمزنگاری‌شده</td><td>انتخاب فایل یا چسباندن تصویر؛ فشرده‌سازی خودکار تا سقف مجاز و رمزنگاری کامل سرتاسری</td></tr>
+      <tr><td>پاسخ، واکنش و کپی</td><td>منوی عملیات هر پیام: پاسخ با نقل‌قول، ۸ واکنش ایموجی با شمارنده، کپی متن و حذف</td></tr>
+      <tr><td>مسدودسازی کاربر</td><td>از صفحه مشخصات کاربر؛ پیام‌های طرف مسدودشده برای هر دو طرف بلاک می‌شود</td></tr>
+      <tr><td>تایپینگ و حضور تقریبی</td><td>«در حال نوشتن…» زنده در هدر و فهرست؛ «آخرین بازدید» تقریبی برای هر مخاطب</td></tr>
+      <tr><td>پروفایل</td><td>نام نمایشی و بیوگرافی شخصی؛ صفحه مشخصات برای هر کاربر</td></tr>
+      <tr><td>اعلان، صدا و شمارنده عنوان</td><td>اعلان سیستمی وقتی تب مخفی است + بیپ کوتاه + شمارنده خوانده‌نشده در عنوان تب</td></tr>
+      <tr><td>پنل تنظیمات کاربر</td><td>تغییر رمز (با ابطال نشست‌های دیگر)، خروج از همه دستگاه‌ها، حذف حساب، اعلان و صدا</td></tr>
+      <tr><td>صفحه‌بندی تاریخچه</td><td>«بارگذاری پیام‌های قدیمی‌تر» برای گفتگوهای طولانی + جستجو در پیام‌های بارگذاری‌شده</td></tr>
+      <tr><td>پایداری سرور</td><td>مقاوم در برابر هم‌نویسی KV، بودجه subrequest در همه مسیرها، قفل ضد Brute-Force، نشست خودتمدید، مونوتیک‌بودن زمان پیام‌ها، حذف شاخص‌های شکننده</td></tr>
+      <tr><td>مدیریت قوی‌تر</td><td>صفحه‌بندی کاربران با ستون حضور، پاک‌سازی پیام‌های یک کاربر، حذف دسته‌ای گفتگوها و پاک‌سازی کامل مرحله‌ای</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>نکته ارتقا:</b> ساختار داخلی گروه‌ها در نگارش ۱٫۰ تغییر کرده است؛ اگر قبلاً با نگارش قبل گروه ساخته‌اید، آن گروه در نسخه جدید دیده نمی‌شود و باید گروه را دوباره بسازید. پیام‌های متنی خصوصی قبلی همچنان قابل خواندن‌اند. برای استقرار تازه هیچ کاری لازم نیست — فقط فایل جدید را جایگزین کنید و Deploy بزنید.</div>
+
+  <div class="body-text">
+    نگارش ۱٫۱ یک «انقلاب ظرافت و هوشمندی» است؛ هیچ قابلیت جدیدی اضافه نشده، اما همه‌چیز سریع‌تر، زیباتر و کم‌مصرف‌تر شده است. رابط کاربری از پایه بازآرایی شد: فونت وزیرمتن، پس‌زمینهٔ شفق آرام، انیمیشن‌های نرم ورود پیام‌ها و مودال‌ها، اسکلت بارگذاری، حلقهٔ تمرکز برای دسترس‌پذیری و حالت «کاهش حرکت» برای کاربران حساس به انیمیشن. در سمت زیرساخت هم چند بهینه‌سازی مهم، بار سرور را به‌شکل محسوس کاهش می‌دهد:
+  </div>
+  <table class="tbl flow-split">
+    <thead><tr><th style="width:36%">بهینه‌سازی نگارش ۱٫۱</th><th style="width:64%">توضیح</th></tr></thead>
+    <tbody>
+      <tr><td>Auto Refresh PLUS</td><td>محیط چت هر ۷ ثانیه خودکار تازه می‌شود (حالت اقتصادی ۱۵ ثانیه)؛ تازه‌سازی دستی با دکمه یا ژست کشیدن به پایین؛ تب مخفی فقط هر ۳۰ ثانیه یک دریافت سبک می‌فرستد</td></tr>
+      <tr><td>صرفه‌جویی در نوشتن KV</td><td>نشان «خوانده‌شده» فقط وقتی پیام نخواندهٔ واقعی وجود دارد نوشته می‌شود — مهم‌ترین سهم مصرف پلن رایگان (۱۰۰۰ نوشتن در روز) آزاد می‌شود</td></tr>
+      <tr><td>حافظهٔ موقت گفتگو</td><td>آخرین پیام‌ها (فقط متنِ رمز) در نشست مرورگر کش می‌شود؛ بازکردن مجدد گفتگو فوری است و درخواستی به سرور نمی‌رود؛ با بستن تب پاک می‌شود</td></tr>
+      <tr><td>همگام‌سازی زندهٔ واکنش‌ها</td><td>امضای ارزان سمت سرور، تغییر واکنش‌ها را حتی خارج از پنجرهٔ پولینگ تشخیص می‌دهد؛ باگ قدیمیِ به‌روزنشدن واکنش‌ها رفع شد</td></tr>
+      <tr><td>سقف زمانی درخواست‌ها</td><td>هر درخواست با AbortController سقف ۲۰ ثانیه دارد؛ درخواست معلق هرگز پولینگ را قفل نمی‌کند و خطای نرخ ۴۲۹ عقب‌نشینی هوشمند دارد</td></tr>
+      <tr><td>رمزگشایی موازی</td><td>پیام‌های تاریخچه در دسته‌های ۸تایی موازی رمزگشایی و یک‌جا درج می‌شوند؛ بازکردن گفتگوهای شلوغ چند برابر سریع‌تر است</td></tr>
+      <tr><td>کش مرورگر و خروجی فشرده</td><td>پوستهٔ برنامه ۲ دقیقه در مرورگر کش می‌شود و خروجی نهایی مینی‌فای می‌شود؛ بارگیری‌های مکرر دیگر به Worker نمی‌رسند</td></tr>
+      <tr><td>فونت وزیرمتن</td><td>از CDN با «شکست نرم» بارگیری می‌شود؛ اگر CDN در دسترس نباشد فونت سیستمی جایگزین می‌شود و هیچ چیز نمی‌شکند</td></tr>
+      <tr><td>گاردهای ضدخطا</td><td>گارد ارسال دوباره هنگام درخواست معلق، گارد هم‌پوشانی پولینگ، محافظ خطای سراسری و حالت «ارسال» روی دکمهٔ پیام</td></tr>
+      <tr><td>رفع اشکال‌ها</td><td>نشان «در حال نوشتن» اکنون در گفتگوی باز هم زنده به‌روز می‌شود؛ ترتیب جداکنندهٔ تاریخ هنگام بارگذاری پیام‌های قدیمی‌تر پایدارتر شد؛ حلقهٔ جستجوی گفتگو بی‌صدا و روان شد</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>نکته ارتقا به ۱٫۱:</b> ساختار داده‌ها هیچ تغییری نکرده است؛ ارتقا از ۱٫۰ فقط با جایگزینی فایل <span class="ltr">_worker.js</span> و Deploy انجام می‌شود. هیچ مهاجرتی لازم نیست و همهٔ گفتگوها، گروه‌ها و حساب‌ها دست‌نخورده می‌مانند.</div>
+
+  <div class="card">
+    <div class="ttl">چک‌لیست پس از استقرار نگارش ۱٫۱</div>
+    <div class="bdy">
+      یک: با ورود به پنل مدیریت مطمئن شوید نشان نسخه «نسخه ۱٫۱» نمایش داده می‌شود؛ یعنی فایل جدید درست جایگزین شده است. دو: یک‌بار مرورگر را کامل ببندید و دوباره وارد شوید تا پوستهٔ تازه و فونت وزیرمتن بارگیری شود؛ باید پس‌زمینهٔ شفق آرام و انیمیشن‌های نرم را ببینید. سه: یک گفتگو را باز کنید، ببندید و دوباره باز کنید؛ دفعهٔ دوم باید بی‌درنگ باز شود (حافظهٔ موقت). چهار: در پنل مدیریت یک کد دعوت بسازید و یک حساب آزمایشی بسازید تا چرخهٔ ثبت‌نام را بررسی کنید. پنج: اعلان سراسری را در پنل تنظیم کنید و نمایش آن را در بالای برنامه ببینید؛ حالا نصب شما کامل و بهینه است.
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= صفحه اختتام ================= -->
+<div class="ending">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="96" height="96" style="filter:drop-shadow(0 10px 24px rgba(80,90,240,.45))"><defs><linearGradient id="smbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="sms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#0e7490"/></linearGradient><radialGradient id="smsh" cx="0.28" cy="0.2" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect x="4" y="4" width="112" height="112" rx="30" fill="url(#smbg)"/><rect x="4" y="4" width="112" height="112" rx="30" fill="url(#smsh)"/><path d="M60 25c-20 0-36 12.8-36 28.6 0 9 5.2 17 13.4 22.3-.5 4.8-2.4 8.9-5.9 12.4-.5.5-.2 1.4.5 1.5 7.2.7 13.7-1.7 18.6-5.2 3.3.8 6.8 1.2 9.4 1.2 20 0 36-12.8 36-28.6S80 25 60 25z" fill="#ffffff"/><path d="M71.5 43.5 C 67 39.5, 51.5 39, 48.5 45.5 C 46 51, 51.5 54.5, 60 56 C 68.5 57.5, 74 61.5, 71.5 67 C 68.5 73.5, 53 73, 49 68.5" fill="none" stroke="url(#sms)" stroke-width="9" stroke-linecap="round"/></svg>
+  <div class="big">S-Massenger</div>
+  <div class="sub">پیام‌رسان امن، ساده و بی‌هزینه برای گروه‌های کوچک<br>با رمزنگاری سرتاسری روی زیرساخت Cloudflare</div>
+  <div class="line"></div>
+  <div class="dev">Developer: SeyedZellollahi</div>
+  <div class="sub" style="margin-top:10px; font-size:13.5px">نسخه ۱٫۱ — آذر ۱۴۰۵ / دسامبر ۲۰۲۶</div>
+  <div class="foot">این سند همراه فایل نصب <span class="ltr" style="font-weight:700">_worker.js</span> تحویل داده شده است — نصب موفق! 🔐</div>
+</div>
+
+</body>
+</html>
