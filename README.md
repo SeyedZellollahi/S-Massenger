@@ -1,408 +1,530 @@
-Guide Book (Persian) : https://seyedzellollahi.github.io/S-Massenger/
+
+<!-- START -->
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!--                                                                              -->
+<!--                    ⚡ S-MASSENGER — E2E ENCRYPTED MESSENGER ⚡                -->
+<!--                                                                              -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
 
-📱 S-Massenger
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║                     🌟 ANIMATED BANNER 🌟                             ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
 
-🔐 پیام‌رسان امن با رمزنگاری سرتاسری | Secure End-to-End Encrypted Messenger
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=200&section=header&text=S-Massenger&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=v1.1%20%E2%80%A2%20Secure%20%E2%80%A2%20Free%20%E2%80%A2%20Serverless&descAlignY=60&descSize=18" />
 
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║                  ✨ ANIMATED TYPING TITLE ✨                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
 
+<a href="https://github.com/SeyedZellollahi/s-massenger">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=600&lines=End-to-End+Encrypted+Messenger;One+File+%E2%80%A2+Zero+Dependencies;Runs+on+Cloudflare+Free+Tier;Your+Messages+%E2%80%A2+Your+Keys+%E2%80%A2+Your+Privacy" alt="Typing SVG" />
+</a>
 
 <br>
 
-🇮🇷 فارسی • 🇬🇧 English
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║                      🏆 BADGES COLLECTION 🏆                         ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
 
-<br>
+<p>
+  <img src="https://img.shields.io/badge/Version-1.1-6366F1?style=for-the-badge&logo=semanticrelease&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/E2E-Encrypted-22D3EE?style=for-the-badge&logo=letsencrypt&logoColor=white&labelColor=1e1b4b" />
+</p>
 
-🚀 یک فایل واحد — سرور API و رابط کاربری کامل روی Cloudflare Workers (پلن رایگان)
-🚀 One single file — full API server and UI on Cloudflare Workers (Free Tier)
+<p>
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/Language-فارسی%20%7C%20English-EF4444?style=for-the-badge&logo=googletranslate&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/Dependencies-0-8B5CF6?style=for-the-badge&logo=npm&logoColor=white&labelColor=1e1b4b" />
+</p>
 
-<br>
+<p>
+  <img src="https://img.shields.io/badge/Status-Active-22C55E?style=for-the-badge&logo=statuspage&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/RTL-Supported-F59E0B?style=for-the-badge&logo=right-to-left&logoColor=white&labelColor=1e1b4b" />
+  <img src="https://img.shields.io/badge/Responsive-100%25-EC4899?style=for-the-badge&logo=responsive&logoColor=white&labelColor=1e1b4b" />
+</p>
 
-🚀 نصب سریع • ✨ امکانات • 🔐 امنیت • 📡 API • ❓ سوالات
+<!-- ╔══════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║                    🌐 LANGUAGE SWITCHER 🌐                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════╝ -->
+
+### 🇮🇷 فارسی &nbsp;•&nbsp; 🇬🇧 English
 
 </div>
 
+<br>
+
 ---
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════╗ -->
+<!-- ║                                                                            ║ -->
+<!-- ║                    💫 TABLE OF CONTENTS / فهرست                             ║ -->
+<!-- ║                                                                            ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════════════════╝ -->
 
 <div align="center">
 
-👨💻 توسعه‌دهنده / Developer
-
-SeyedZellollahi
+### 📑 فهرست مطالب / Table of Contents
 
 </div>
 
+| 🇮🇷 فارسی | 🇬🇧 English |
+|:----------|:-----------|
+| [📖 درباره پروژه](#-دربارهی-پروژه) | [📖 About](#-about) |
+| [✨ امکانات](#-امکانات) | [✨ Features](#-features) |
+| [🏗️ معماری](#-معماری) | [🏗️ Architecture](#-architecture) |
+| [🔐 امنیت](#-امنیت-و-رمزنگاری) | [🔐 Security](#-security--crypto) |
+| [🚀 نصب](#-نصب-و-راهاندازی) | [🚀 Quick Start](#-quick-start) |
+| [⚙️ پیکربندی](#-پیکربندی) | [⚙️ Configuration](#-configuration) |
+| [📡 API](#-مرجع-api) | [📡 API Reference](#-api-reference) |
+| [🧪 تست](#-تست-محلی) | [🧪 Testing](#-local-testing) |
+| [🐛 عیبیابی](#-عیبیابی) | [🐛 Troubleshooting](#-troubleshooting) |
+| [❓ سوالات](#-سوالات-متداول) | [❓ FAQ](#-faq) |
+
+<br>
+
 ---
 
-📖 درباره‌ی پروژه / About
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                              📖 ABOUT / درباره                              -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 📖 درباره‌ی پروژه
+
+<div align="center">
+
+> ### 🌟 **پیام‌رسان امن، رایگان، بی‌سرور**
+> 
+> **S-Massenger** یک پیام‌رسان کامل و **سرتاسری‌رمزنگاری‌شده** است  
+> که در قالب یک **فایل جاوااسکریپت واحد** نوشته شده و روی  
+> زیرساخت **Cloudflare Workers** (پلن رایگان) اجرا می‌شود.
+
+</div>
+
+> [!IMPORTANT]
+> 🔒 **نکته‌ی کلیدی:** سرور فقط «متن رمزشده» را ذخیره می‌کند و هیچ کلیدی ندارد.
+> حتی مدیر سرور هم نمی‌تواند پیام‌های شما را بخواند.
+
+### ⚡ چرا S-Massenger؟
+
+| ویژگی | توضیح |
+|:-----:|:------|
+| 🎯 **تک‌فایلی** | سرور API و رابط کاربری در یک فایل `_worker.js` |
+| 🔐 **E2E واقعی** | کلیدها فقط در مرورگر ساخته می‌شوند |
+| 💰 **رایگان** | روی پلن رایگان Cloudflare بدون هزینه |
+| 🧠 **هوشمند** | بودجه‌بندی subrequest در همه‌ی مسیرها |
+| 🛡️ **مقاوم** | در برابر Brute-Force، CSRF و هم‌نویسی KV |
+| 🌐 **فارسی و RTL** | رابط کاربری کامل فارسی |
+| 📱 **ریسپانسیو** | موبایل‌فرست با تم تاریک/روشن |
+| 🚫 **بدون وابستگی** | بدون فریمورک و کتابخانه خارجی |
+
+<br>
+
+---
+
+## 📖 About
+
+<div align="center">
+
+> ### 🌟 **Secure • Free • Serverless Messenger**
+> 
+> **S-Massenger** is a complete, **end-to-end encrypted** messenger  
+> written as a **single JavaScript file** that runs on  
+> **Cloudflare Workers** (Free Tier).
+
+</div>
+
+> [!IMPORTANT]
+> 🔒 **Key point:** The server only stores "encrypted text" and holds no keys.
+> Even the server administrator cannot read your messages.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                             ✨ FEATURES / امکانات                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## ✨ امکانات
+
+<div align="center">
+
+### 💬 پیام‌رسانی • 👥 کاربران • 🎨 رابط کاربری • 🛠️ زیرساخت
+
+</div>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-🇮🇷 فارسی
+### 💬 پیام‌رسانی
 
-S-Massenger یک پیام‌رسان کامل و سرتاسری‌رمزنگاری‌شده (E2E) است که در قالب یک فایل جاوااسکریپت واحد نوشته شده و روی زیرساخت Cloudflare Workers (پلن رایگان) اجرا می‌شود.
-
-نکته‌ی کلیدی: سرور فقط «متن رمزشده» را ذخیره می‌کند و هیچ کلیدی ندارد. حتی مدیر سرور هم نمی‌تواند پیام‌های شما را بخواند.
+- ✅ گفتگوی خصوصی (DM) با E2E
+- ✅ گروه‌ها (تا ۲۰ عضو)
+- ✅ رمزنگاری گروهی با کلید پیچیده‌شده
+- ✅ پیام تصویری (تا ~۱۱۸KB)
+- ✅ پاسخ به پیام (Reply)
+- ✅ واکنش با ایموجی
+- ✅ حذف پیام
+- ✅ جستجو در پیام‌ها
+- ✅ تاریخ با تقویم شمسی
 
 </td>
 <td width="50%" valign="top">
 
-🇬🇧 English
+### 👥 کاربران
 
-S-Massenger is a complete, end-to-end encrypted messenger written as a single JavaScript file that runs on Cloudflare Workers (Free Tier).
+- ✅ ثبت‌نام با کد دعوت
+- ✅ احراز هویت PBKDF2
+- ✅ نشست ۳۰ روزه با تمدید
+- ✅ قفل Brute-Force
+- ✅ آنلاین/آخرین بازدید
+- ✅ نشانگر «در حال نوشتن»
+- ✅ مخاطب‌های مسدود
+- ✅ پنل مدیر
 
-Key point: The server only stores "encrypted text" and holds no keys. Even the server administrator cannot read your messages.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎨 رابط کاربری
+
+- 🌙 تم تاریک / روشن
+- 💎 طراحی Glassmorphism
+- 🔄 اسکلتون لودینگ
+- 🔔 نوتیفیکیشن مرورگر
+- 🔊 صدای اعلان
+- ⚡ لودینگ تدریجی
+- 📱 کاملاً RTL
+- 🖼️ Lightbox تصویر
+
+</td>
+<td width="50%" valign="top">
+
+### 🛠️ زیرساخت
+
+- 🧩 بودجه‌بندی subrequest
+- 🔒 بررسی Origin
+- 🚦 Rate Limiting
+- 📦 صفحه‌بندی KV
+- ⏱️ زمان مونوتیک پیام
+- 🧹 مدیریت حافظه
+- 🔄 تمدید خودکار نشست
+- 🎯 خطای پاک و خوانا
 
 </td>
 </tr>
 </table>
+
+<br>
 
 ---
 
-✨ امکانات / Features
+## ✨ Features
 
 <table>
 <tr>
-<th width="50%">🇮🇷 پیام‌رسانی</th>
-<th width="50%">🇬🇧 Messaging</th>
-</tr>
-<tr>
-<td>
+<td width="50%" valign="top">
 
-· ✅ گفتگوی خصوصی (DM) با رمزنگاری E2E
-· ✅ گروه‌ها (تا ۲۰ عضو)
-· ✅ رمزنگاری گروهی با کلید پیچیده‌شده
-· ✅ پیام تصویری (تا ~۱۱۸KB)
-· ✅ پاسخ به پیام (Reply)
-· ✅ واکنش با ایموجی
-· ✅ حذف پیام
-· ✅ جستجو در پیام‌ها
-· ✅ تاریخ پیام با تقویم شمسی
+### 💬 Messaging
+
+- ✅ Private DM with E2E
+- ✅ Groups (up to 20 members)
+- ✅ Wrapped group key
+- ✅ Image messages (~118KB)
+- ✅ Reply to message
+- ✅ Emoji reactions
+- ✅ Delete message
+- ✅ Search messages
+- ✅ Persian calendar
 
 </td>
-<td>
+<td width="50%" valign="top">
 
-· ✅ Private DM with E2E encryption
-· ✅ Groups (up to 20 members)
-· ✅ Group encryption with wrapped key
-· ✅ Image messages (~118KB max)
-· ✅ Reply to message
-· ✅ Emoji reactions
-· ✅ Delete message
-· ✅ Search in messages
-· ✅ Persian calendar dates
+### 👥 Users
+
+- ✅ Invite-only registration
+- ✅ PBKDF2 auth
+- ✅ 30-day session
+- ✅ Brute-force lock
+- ✅ Online / Last seen
+- ✅ "Typing…" indicator
+- ✅ Blocked contacts
+- ✅ Admin panel
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎨 UI
+
+- 🌙 Dark / Light theme
+- 💎 Glassmorphism
+- 🔄 Skeleton loading
+- 🔔 Browser notifications
+- 🔊 Sound alerts
+- ⚡ Infinite scroll
+- 📱 Full RTL support
+- 🖼️ Image lightbox
+
+</td>
+<td width="50%" valign="top">
+
+### 🛠️ Infrastructure
+
+- 🧩 Subrequest budgeting
+- 🔒 Origin check
+- 🚦 Rate limiting
+- 📦 KV pagination
+- ⏱️ Monotonic msg time
+- 🧹 Memory management
+- 🔄 Auto-renew sessions
+- 🎯 Clean errors
 
 </td>
 </tr>
 </table>
 
-<table>
-<tr>
-<th width="50%">🇮🇷 کاربران و امنیت</th>
-<th width="50%">🇬🇧 Users & Security</th>
-</tr>
-<tr>
-<td>
-
-· ✅ ثبت‌نام با کد دعوت
-· ✅ احراز هویت PBKDF2 (۱۵۰,۰۰۰ دور)
-· ✅ نشست ۳۰ روزه با تمدید خودکار
-· ✅ قفل Brute-Force
-· ✅ آنلاین/آخرین بازدید
-· ✅ نشانگر «در حال نوشتن»
-· ✅ مخاطب‌های مسدود
-· ✅ پنل مدیر (Admin)
-
-</td>
-<td>
-
-· ✅ Registration with invite code
-· ✅ PBKDF2 authentication (150,000 rounds)
-· ✅ 30-day session with auto-renew
-· ✅ Brute-force lock
-· ✅ Online / Last seen
-· ✅ "Typing…" indicator
-· ✅ Blocked contacts
-· ✅ Admin panel
-
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<th width="50%">🇮🇷 رابط کاربری</th>
-<th width="50%">🇬🇧 User Interface</th>
-</tr>
-<tr>
-<td>
-
-· 🌙 تم تاریک / روشن با تشخیص خودکار
-· 💎 طراحی شیشه‌ای (Glassmorphism)
-· 🔄 اسکلتون لودینگ زیبا
-· 🔔 نوتیفیکیشن مرورگر
-· 🔊 صدای اعلان
-· ⚡ لودینگ تدریجی پیام‌ها
-· 📱 کاملاً واکنش‌گرا (RTL)
-· 🖼️ نمایشگر تصویر (Lightbox)
-
-</td>
-<td>
-
-· 🌙 Dark / Light theme with auto-detect
-· 💎 Glassmorphism design
-· 🔄 Beautiful skeleton loading
-· 🔔 Browser notifications
-· 🔊 Notification sound
-· ⚡ Infinite scroll messages
-· 📱 Fully responsive (RTL)
-· 🖼️ Image lightbox
-
-</td>
-</tr>
-</table>
+<br>
 
 ---
 
-🏗️ معماری / Architecture
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                            🏗️ ARCHITECTURE / معماری                         -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-<div align="center">
+## 🏗️ معماری
 
+```mermaid
+flowchart TB
+    subgraph Browser["👤 مرورگر کاربر / User Browser"]
+        direction TB
+        UI["🎨 UI Layer<br/>Vanilla JS + CSS"]
+        CRYPTO["🔐 Crypto Layer<br/>ECDH • AES-GCM • PBKDF2"]
+        UI --> CRYPTO
+    end
+
+    subgraph Worker["⚡ Cloudflare Worker"]
+        direction TB
+        ROUTER["🛣️ HTTP Router<br/>+ Auth"]
+        VALID["🛡️ Validation<br/>Rate • Origin • Sanitize"]
+        ROUTER --> VALID
+    end
+
+    subgraph KV["💾 Cloudflare KV"]
+        direction TB
+        USERS["👥 user:* / sess:*"]
+        MSGS["💬 m:* / last:*"]
+        GRPS["👨‍👩‍👧 grp:* / gmem:*"]
+        MISC["⚙️ cfg:* / react:*"]
+    end
+
+    CRYPTO ==>|"HTTPS + JSON<br/>Bearer Token"| ROUTER
+    VALID ==>|"Read / Write"| KV
+
+    style Browser fill:#1e1b4b,stroke:#6366F1,stroke-width:2px,color:#fff
+    style Worker fill:#0e7490,stroke:#22D3EE,stroke-width:2px,color:#fff
+    style KV fill:#14532d,stroke:#22C55E,stroke-width:2px,color:#fff
+    style UI fill:#6366F1,color:#fff
+    style CRYPTO fill:#8B5CF6,color:#fff
+    style ROUTER fill:#0e7490,color:#fff
+    style VALID fill:#0891b2,color:#fff
 ```
-┌─────────────────────────────────────────────────────────┐
-│              👤 مرورگر کاربر / User Browser              │
-│                                                         │
-│  ┌───────────────────────────────────────────────────┐  │
-│  │  🎨 UI Layer (Vanilla JS + CSS-in-JS)             │  │
-│  │  ├─ Auth / Registration                           │  │
-│  │  ├─ Chat List + Chat Pane                         │  │
-│  │  ├─ Group Management                              │  │
-│  │  └─ Admin Panel                                   │  │
-│  ├───────────────────────────────────────────────────┤  │
-│  │  🔐 Crypto Layer (Web Crypto API)                 │  │
-│  │  ├─ ECDH P-256   (key exchange)                   │  │
-│  │  ├─ AES-256-GCM  (message encryption)             │  │
-│  │  └─ PBKDF2       (password → key)                 │  │
-│  └───────────────────────────────────────────────────┘  │
-└─────────────────────────┬───────────────────────────────┘
-                          │ HTTPS + JSON + Bearer Token
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│         ⚡ Cloudflare Worker (_worker.js)               │
-│                                                         │
-│  ┌───────────────────────────────────────────────────┐  │
-│  │  🛣️ HTTP Router + Auth                            │  │
-│  │  ├─ /api/register                                 │  │
-│  │  ├─ /api/login                                    │  │
-│  │  ├─ /api/chats, /api/msg, /api/grp                │  │
-│  │  ├─ /api/keys, /api/react, /api/seen              │  │
-│  │  └─ / (HTML UI)                                   │  │
-│  ├───────────────────────────────────────────────────┤  │
-│  │  🛡️ Validation Layer                              │  │
-│  │  ├─ Rate Limiting (per-isolate)                   │  │
-│  │  ├─ Origin Check                                  │  │
-│  │  └─ Input Sanitization                            │  │
-│  └───────────────────────────────────────────────────┘  │
-└─────────────────────────┬───────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│           💾 Cloudflare KV (Storage)                    │
-│                                                         │
-│  • user:<username>      → profile                       │
-│  • sess:<token>         → active session                │
-│  • inv:<code>           → invite code                   │
-│  • lock:<username>      → brute-force lock              │
-│  • grp:<id>             → group + keys                  │
-│  • gmem:<gid>:<user>    → group membership              │
-│  • m:<cid>:<ts>:<rand>  → encrypted message             │
-│  • last:<cid>           → last message ts               │
-│  • react:<cid>:<mid>    → reactions                     │
-│  • read:<user>:<cid>    → read receipts                 │
-│  • typing:<cid>         → typing indicator              │
-│  • block:<u>:<t>        → blocking                      │
-│  • lastseen:<user>      → last seen                     │
-│  • cfg:main             → server config                 │
-└─────────────────────────────────────────────────────────┘
+
+### 🔄 جریان رمزنگاری / Encryption Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as 👤 کاربر A
+    participant S as ⚡ سرور
+    participant B as 👤 کاربر B
+
+    Note over A: 🔑 generateKey ECDH P-256<br/>→ (pubA, privA)
+    A->>S: register(pubA, authHash)
+    S-->>A: ✅ حساب ساخته شد
+
+    Note over B: 🔑 generateKey ECDH P-256<br/>→ (pubB, privB)
+    B->>S: register(pubB, authHash)
+    S-->>B: ✅ حساب ساخته شد
+
+    A->>S: GET /api/keys [pubB]
+    S-->>A: pubB
+    Note over A: 🔐 sharedKey = ECDH(privA, pubB)
+    Note over A: 🔒 ct = AES-GCM(sharedKey, "سلام")
+    A->>S: POST /api/msg/send {iv, ct}
+    S->>S: ذخیره در KV
+    S-->>B: 📬 پیام جدید
+    Note over B: 🔐 sharedKey = ECDH(privB, pubA)
+    Note over B: 🔓 "سلام" = AES-GCM-Decrypt(sharedKey, iv, ct)
 ```
 
-</div>
+> [!NOTE]
+> 🎯 **سرور هرگز به `privA`، `privB` یا `sharedKey` دسترسی ندارد.**
+
+<br>
 
 ---
 
-🔐 امنیت و رمزنگاری / Security & Crypto
+## 🏗️ Architecture
 
-🔑 الگوریتم‌ها / Algorithms
+The flow above shows the complete encryption path. Key points:
 
-کاربرد / Purpose الگوریتم / Algorithm جزئیات / Details
-تبادل کلید / Key exchange ECDH P-256 crypto.subtle.generateKey
-رمزنگاری پیام / Message encryption AES-256-GCM with 12-byte IV
-هش رمز / Password hash PBKDF2-SHA256 150,000 rounds
-رمزنگاری کلید خصوصی / Private key encryption AES-256-GCM key derived from PBKDF2
+- 🔑 **Key generation** happens only in the browser (Web Crypto API)
+- 🔐 **Shared key** is derived via ECDH P-256 — never transmitted
+- 🔒 **Messages** are encrypted with AES-256-GCM before sending
+- 📦 **Server** only stores `(iv, ct)` pairs — zero knowledge
 
-🛡️ جریان امنیتی / Security Flow
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-🇮🇷 مراحل:
-
-1. رمز عبور هرگز به سرور ارسال نمی‌شود
-   · فقط authHash = PBKDF2(pw, "sm-auth:" + username)
-2. کلید خصوصی هرگز از مرورگر خارج نمی‌شود
-   · با AES-GCM رمزنگاری و در localStorage ذخیره می‌شود
-3. سرور فقط ciphertext می‌بیند
-   · پیام‌ها به‌صورت (iv, ct) ذخیره می‌شوند
-4. گروه‌ها با کلید گروهی
-   · groupKey تصادفی ۳۲ بایتی
-   · پیچیده‌شده با ECDH برای هر عضو
-
-</td>
-<td width="50%" valign="top">
-
-🇬🇧 Steps:
-
-1. Password is never sent to server
-   · Only authHash = PBKDF2(pw, "sm-auth:" + username)
-2. Private key never leaves the browser
-   · Encrypted with AES-GCM, stored in localStorage
-3. Server only sees ciphertext
-   · Messages stored as (iv, ct)
-4. Groups use a group key
-   · Random 32-byte groupKey
-   · Wrapped with ECDH per member
-
-</td>
-</tr>
-</table>
-
-🚨 تهدیدها و راهکارها / Threats & Mitigations
-
-تهدید / Threat راهکار / Mitigation
-Brute-force ورود قفل حساب پس از ۱۰ تلاش ناموفق
-CSRF بررسی Origin در همه‌ی POSTها
-XSS textContent به‌جای innerHTML
-Session Hijacking Token تصادفی ۳۲ بایتی + TTL + تمدید
-KV Concurrent Write Schema مقاوم (کلیدهای مستقل)
-
-⚠️ هشدارهای امنیتی / Security Warnings
-
-[!CAUTION]
-
-· کد پیش‌فرض DEFAULT_SETUP_CODE را حتماً تغییر دهید / Change the default DEFAULT_SETUP_CODE
-· HTTPS الزامی است / HTTPS is required
-· کلید خصوصی در مرورگر ذخیره می‌شود — پاک‌شدن localStorage یعنی پیام‌های قدیمی غیرقابل‌بازیابی / Private key is stored in browser — clearing localStorage means old messages are unrecoverable
-· برای موارد فوق‌حساس از Signal استفاده کنید / For highly sensitive use, use Signal
+<br>
 
 ---
 
-🚀 نصب و راه‌اندازی / Quick Start
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                          🔐 SECURITY / امنیت                                -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-📋 پیش‌نیازها / Prerequisites
+## 🔐 امنیت و رمزنگاری
 
-نیاز / Need توضیح / Description
-حساب Cloudflare ثبت‌نام رایگان / Free signup
-Node.js 18+ (اختیاری) برای Wrangler CLI / For Wrangler CLI
-مرورگر مدرن با پشتیبانی Web Crypto API / With Web Crypto API
+### 🔑 الگوریتم‌ها
 
----
+| کاربرد | الگوریتم | جزئیات |
+|:-------|:---------|:-------|
+| تبادل کلید | **ECDH P-256** | `crypto.subtle.generateKey` |
+| رمزنگاری پیام | **AES-256-GCM** | با IV ۱۲ بایتی |
+| هش رمز عبور | **PBKDF2-SHA256** | ۱۵۰,۰۰۰ دور |
+| رمزنگاری کلید خصوصی | **AES-256-GCM** | با کلید از PBKDF2 |
 
-🎯 روش ۱: داشبورد Cloudflare (ساده‌ترین) / Method 1: Cloudflare Dashboard (Easiest)
+### 🛡️ جریان امنیتی
 
-<table>
-<tr>
-<th width="50%">🇮🇷</th>
-<th width="50%">🇬🇧</th>
-</tr>
-<tr>
-<td>
+> 1️⃣ **رمز عبور هرگز به سرور ارسال نمی‌شود**
+> فقط `authHash = PBKDF2(pw, "sm-auth:" + username)`
 
-گام ۱: ساخت Worker
+> 2️⃣ **کلید خصوصی هرگز از مرورگر خارج نمی‌شود**
+> با AES-GCM رمزنگاری می‌شود (کلید = `PBKDF2(pw, "sm-wrap:" + username)`)
 
-1. داشبورد Cloudflare → Workers & Pages
-2. Create Application → Create Worker
-3. نام انتخابی، سپس Deploy
+> 3️⃣ **سرور فقط ciphertext می‌بیند**
+> پیام‌ها به‌صورت `(iv, ct)` ذخیره می‌شوند
 
-گام ۲: ساخت KV Namespace
+> 4️⃣ **گروه‌ها با کلید گروهی**
+> `groupKey` تصادفی ۳۲ بایتی، پیچیده‌شده با ECDH برای هر عضو
 
-1. منوی KV → Create a namespace
-2. نام: KV ⚠️ (دقیقاً همین نام)
+### 🚨 تهدیدها و راهکارها
 
-گام ۳: اتصال KV به Worker
+| تهدید | راهکار |
+|:------|:-------|
+| Brute-force ورود | قفل حساب پس از ۱۰ تلاش |
+| CSRF | بررسی `Origin` در POSTها |
+| XSS | `textContent` به‌جای `innerHTML` |
+| Session Hijack | Token ۳۲ بایتی + TTL + تمدید |
+| KV Concurrent Write | Schema مقاوم (کلیدهای مستقل) |
 
-1. Worker → Settings → Variables
-2. KV Namespace Bindings → Add binding
-3. Variable name: KV
-4. KV namespace: نام ساخته‌شده
-5. Save
+> [!CAUTION]
+> ### ⚠️ هشدارهای امنیتی
+> - **کد پیش‌فرض `DEFAULT_SETUP_CODE` را حتماً تغییر دهید**
+> - **HTTPS الزامی است** (Cloudflare پیش‌فرض فراهم می‌کند)
+> - **کلید خصوصی در مرورگر ذخیره می‌شود** — پاک‌شدن `localStorage` یعنی پیام‌های قدیمی غیرقابل‌بازیابی
+> - **برای موارد فوق‌حساس از Signal استفاده کنید**
 
-گام ۴: کد راه‌اندازی
-
-1. Environment Variables → Add variable
-2. Name: ADMIN_SETUP_CODE
-3. Value: یک کد تصادفی امن
-4. Save and deploy
-
-گام ۵: آپلود کد
-
-1. Edit code → جایگزینی محتوای _worker.js
-2. Save and deploy
-
-گام ۶: شروع
-
-· آدرس https://<name>.<subdomain>.workers.dev
-· اولین کاربر با ADMIN_SETUP_CODE ثبت‌نام کند → مدیر می‌شود
-
-</td>
-<td>
-
-Step 1: Create Worker
-
-1. Cloudflare Dashboard → Workers & Pages
-2. Create Application → Create Worker
-3. Pick a name, then Deploy
-
-Step 2: Create KV Namespace
-
-1. KV menu → Create a namespace
-2. Name it KV ⚠️ (exactly this)
-
-Step 3: Bind KV to Worker
-
-1. Worker → Settings → Variables
-2. KV Namespace Bindings → Add binding
-3. Variable name: KV
-4. KV namespace: the one you created
-5. Save
-
-Step 4: Setup Code
-
-1. Environment Variables → Add variable
-2. Name: ADMIN_SETUP_CODE
-3. Value: a random secure code
-4. Save and deploy
-
-Step 5: Upload Code
-
-1. Edit code → replace with _worker.js content
-2. Save and deploy
-
-Step 6: Go Live
-
-· Visit https://<name>.<subdomain>.workers.dev
-· First user with ADMIN_SETUP_CODE becomes admin
-
-</td>
-</tr>
-</table>
+<br>
 
 ---
 
-⚡ روش ۲: Wrangler CLI (توصیه‌شده) / Method 2: Wrangler CLI (Recommended)
+## 🔐 Security & Crypto
+
+Same content, English translation:
+
+| Purpose | Algorithm | Details |
+|:--------|:----------|:--------|
+| Key exchange | **ECDH P-256** | `crypto.subtle.generateKey` |
+| Message encryption | **AES-256-GCM** | 12-byte IV |
+| Password hash | **PBKDF2-SHA256** | 150,000 rounds |
+| Private key encryption | **AES-256-GCM** | PBKDF2-derived key |
+
+> [!CAUTION]
+> ### ⚠️ Security Warnings
+> - **Change the default `DEFAULT_SETUP_CODE`**
+> - **HTTPS is required** (provided by Cloudflare)
+> - **Private key lives in browser** — clearing `localStorage` = unrecoverable messages
+> - **For highly sensitive use, use Signal**
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                          🚀 QUICK START / نصب                               -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🚀 نصب و راه‌اندازی
+
+### 📋 پیش‌نیازها
+
+| نیاز | توضیح |
+|:-----|:------|
+| حساب Cloudflare | [ثبت‌نام رایگان](https://dash.cloudflare.com/sign-up) |
+| Node.js 18+ | (اختیاری) برای Wrangler CLI |
+| مرورگر مدرن | با پشتیبانی Web Crypto API |
+
+---
+
+### 🎯 روش ۱: داشبورد Cloudflare (ساده‌ترین)
+
+<details open>
+<summary><b>📌 گام‌به‌گام (۶ مرحله)</b></summary>
+
+#### <kbd>1</kbd> ساخت Worker
+```
+داشبورد Cloudflare → Workers & Pages
+→ Create Application → Create Worker
+→ نام انتخابی → Deploy
+```
+
+#### <kbd>2</kbd> ساخت KV Namespace
+```
+منوی KV → Create a namespace
+→ نام: KV ⚠️ (دقیقاً همین نام)
+```
+
+#### <kbd>3</kbd> اتصال KV به Worker
+```
+Worker → Settings → Variables
+→ KV Namespace Bindings → Add binding
+→ Variable name: KV
+→ KV namespace: نام ساخته‌شده
+→ Save
+```
+
+#### <kbd>4</kbd> کد راه‌اندازی
+```
+Environment Variables → Add variable
+→ Name: ADMIN_SETUP_CODE
+→ Value: یک کد تصادفی امن
+→ Save and deploy
+```
+
+#### <kbd>5</kbd> آپلود کد
+```
+Edit code → جایگزینی با _worker.js
+→ Save and deploy
+```
+
+#### <kbd>6</kbd> شروع
+```
+https://<name>.<subdomain>.workers.dev
+→ اولین کاربر با ADMIN_SETUP_CODE → مدیر می‌شود
+```
+
+</details>
+
+---
+
+### ⚡ روش ۲: Wrangler CLI (توصیه‌شده)
 
 ```bash
 # 1️⃣ Install wrangler
@@ -414,7 +536,7 @@ wrangler login
 # 3️⃣ Create project
 mkdir s-massenger && cd s-massenger
 
-# 4️⃣ Place _worker.js in this folder
+# 4️⃣ Place _worker.js here
 
 # 5️⃣ Create wrangler.toml
 cat > wrangler.toml << 'EOF'
@@ -434,85 +556,137 @@ EOF
 wrangler kv:namespace create KV
 # Copy the ID into wrangler.toml
 
-# 7️⃣ Deploy
+# 7️⃣ Deploy 🚀
 wrangler deploy
 ```
 
 ---
 
-🌐 روش ۳: Cloudflare Pages (Advanced Mode) / Method 3
+### 🌐 روش ۳: Cloudflare Pages (Advanced Mode)
 
+```
 1. Create a GitHub repo and add _worker.js
 2. Cloudflare Dashboard → Pages → Connect to Git
 3. Build settings:
-   · Build command: (empty)
-   · Build output directory: /
+   - Build command: (empty)
+   - Build output directory: /
 4. Settings → Functions → KV bindings:
-   · Variable name: KV
+   - Variable name: KV
 5. Environment variables:
-   · ADMIN_SETUP_CODE = your secure code
-6. Deploy
+   - ADMIN_SETUP_CODE = your secure code
+6. Deploy 🚀
+```
+
+<br>
 
 ---
 
-⚙️ پیکربندی / Configuration
-
-🔧 متغیرهای محیطی / Environment Variables
-
-متغیر / Variable الزامی / Required توضیح / Description پیش‌فرض / Default
-ADMIN_SETUP_CODE ✅ ⚠️ کد راه‌اندازی مدیر (حداکثر ۳ مدیر) SM-SETUP-2026-CHANGE-ME ⚠️
-
-🎛️ تنظیمات سرور (پنل مدیر) / Server Settings (Admin Panel)
-
-تنظیم / Setting توضیح / Description پیش‌فرض / Default
-serverName نام نمایشی سرور S-Massenger
-maxMsgLen حداکثر طول پیام 8000
-announce اعلان سراسری (خالی)
-
-📏 محدودیت‌های سخت‌کدشده / Hardcoded Limits
-
-ثابت / Constant مقدار / Value توضیح / Description
-SESSION_TTL 30 days عمر نشست / Session lifetime
-MAX_MEMBERS 20 حداکثر اعضای گروه / Max group members
-MAX_CT 16,384 حداکثر رمز متن / Max text cipher
-MAX_CT_IMG 160,000 حداکثر رمز تصویر (~۱۱۸KB)
-MAX_MSGS_FETCH 40 حداکثر پیام در هر درخواست
-DELETE_BUDGET 40 عملیات دسته‌ای
-SEEN_MIN_INTERVAL 4 min حداقل فاصله‌ی ثبت بازدید
-TYPING_TTL 6 s عمر نشانگر نوشتن
-
-🚦 محدودیت نرخ / Rate Limits
-
-عملیات / Operation سقف در دقیقه / Per-minute limit
-ثبت‌نام / Register 10
-ورود / Login 10
-ارسال پیام / Send 60
-واکنش / React 40
-typing 25
-read 40
-seen 12
-سایر / Misc 60
-
----
-
-📡 مرجع API / API Reference
-
-همه‌ی مسیرها Content-Type: application/json و مسیرهای محافظت‌شده با هدر Authorization: Bearer <token>
-
-All endpoints use Content-Type: application/json, protected routes require Authorization: Bearer <token>
-
-🌐 عمومی / Public
-
-متد مسیر توضیح
-GET / رابط کاربری HTML / HTML UI
-GET /favicon.svg آیکون / Icon
-GET /api/health بررسی سلامت / Health check
-GET /api/config تنظیمات عمومی / Public config
-
-🔑 احراز هویت / Auth
+## 🚀 Quick Start
 
 <details>
-<summary><b>POST /api/register</b> — ثبت‌نام / Register</summary>
+<summary><b>🎯 Method 1: Cloudflare Dashboard (Easiest)</b></summary>
+
+1. **Create Worker** — Workers & Pages → Create Worker
+2. **Create KV** — KV → Create namespace → name it `KV`
+3. **Bind KV** — Settings → Variables → KV binding (name: `KV`)
+4. **Setup code** — Env var `ADMIN_SETUP_CODE` = random secure string
+5. **Upload code** — Edit code → paste `_worker.js`
+6. **Go live** — Visit your worker URL, first user becomes admin
+
+</details>
+
+<details>
+<summary><b>⚡ Method 2: Wrangler CLI (Recommended)</b></summary>
+
+Same commands as above — copy from Persian section.
+
+</details>
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                        ⚙️ CONFIGURATION / پیکربندی                          -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## ⚙️ پیکربندی
+
+### 🔧 متغیرهای محیطی
+
+| متغیر | الزامی | توضیح | پیش‌فرض |
+|:------|:-----:|:------|:--------|
+| `ADMIN_SETUP_CODE` | ✅ ⚠️ | کد راه‌اندازی مدیر | `SM-SETUP-2026-CHANGE-ME` ⚠️ |
+
+### 🎛️ تنظیمات سرور (پنل مدیر)
+
+| تنظیم | توضیح | پیش‌فرض |
+|:------|:------|:--------|
+| `serverName` | نام نمایشی سرور | `S-Massenger` |
+| `maxMsgLen` | حداکثر طول پیام | `8000` |
+| `announce` | اعلان سراسری | *(خالی)* |
+
+### 📏 محدودیت‌های سخت‌کدشده
+
+| ثابت | مقدار | توضیح |
+|:-----|:-----:|:------|
+| `SESSION_TTL` | ۳۰ روز | عمر نشست |
+| `MAX_MEMBERS` | ۲۰ | حداکثر اعضای گروه |
+| `MAX_CT` | 16,384 | حداکثر رمز متن |
+| `MAX_CT_IMG` | 160,000 | حداکثر رمز تصویر |
+| `MAX_MSGS_FETCH` | ۴۰ | حداکثر پیام درخواست |
+| `DELETE_BUDGET` | ۴۰ | عملیات دسته‌ای |
+| `SEEN_MIN_INTERVAL` | ۴ دقیقه | حداقل فاصله‌ی ثبت بازدید |
+| `TYPING_TTL` | ۶ ثانیه | عمر نشانگر نوشتن |
+
+### 🚦 محدودیت نرخ
+
+| عملیات | سقف در دقیقه |
+|:-------|:-----------:|
+| ثبت‌نام | ۱۰ |
+| ورود | ۱۰ |
+| ارسال پیام | ۶۰ |
+| واکنش | ۴۰ |
+| typing | ۲۵ |
+| read | ۴۰ |
+| seen | ۱۲ |
+| سایر | ۶۰ |
+
+<br>
+
+---
+
+## ⚙️ Configuration
+
+Same tables, English headings. The env var, server settings, hardcoded limits, and rate limits are identical — see Persian section above for exact values.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                            📡 API REFERENCE / API                           -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 📡 مرجع API
+
+> [!TIP]
+> همه‌ی مسیرها `Content-Type: application/json`  
+> مسیرهای محافظت‌شده با هدر `Authorization: Bearer <token>`
+
+### 🌐 عمومی
+
+| متد | مسیر | توضیح |
+|:---:|:----:|:------|
+| `GET` | `/` | رابط کاربری HTML |
+| `GET` | `/favicon.svg` | آیکون |
+| `GET` | `/api/health` | بررسی سلامت |
+| `GET` | `/api/config` | تنظیمات عمومی |
+
+### 🔑 احراز هویت
+
+<details>
+<summary><b>POST /api/register</b> — ثبت‌نام</summary>
 
 ```http
 POST /api/register
@@ -525,8 +699,7 @@ POST /api/register
 }
 ```
 
-پاسخ / Response:
-
+**Response:**
 ```json
 { "ok": true, "token": "...", "me": {...}, "cfg": {...} }
 ```
@@ -534,22 +707,21 @@ POST /api/register
 </details>
 
 <details>
-<summary><b>POST /api/login</b> — ورود / Login</summary>
+<summary><b>POST /api/login</b> — ورود</summary>
 
 ```http
 POST /api/login
 { "u": "ali_2000", "ah": "<authHash>" }
 ```
 
-پاسخ / Response:
-
+**Response:**
 ```json
 { "ok": true, "token": "...", "me": {...}, "cfg": {...} }
 ```
 
 </details>
 
-👥 کاربران / Users
+### 👥 کاربران
 
 <details>
 <summary><b>GET /api/user?u=ali_2000</b></summary>
@@ -561,7 +733,7 @@ POST /api/login
 </details>
 
 <details>
-<summary><b>POST /api/keys</b> — دریافت کلیدهای عمومی / Get public keys</summary>
+<summary><b>POST /api/keys</b> — کلیدهای عمومی</summary>
 
 ```http
 POST /api/keys
@@ -575,7 +747,7 @@ POST /api/keys
 </details>
 
 <details>
-<summary><b>GET /api/users?q=ali</b> — جستجو / Search</summary>
+<summary><b>GET /api/users?q=ali</b> — جستجو</summary>
 
 ```json
 { "ok": true, "users": [{ "u": "...", "dn": "..." }] }
@@ -597,7 +769,7 @@ POST /api/presence
 
 </details>
 
-💬 گفتگوها / Chats
+### 💬 گفتگوها
 
 <details>
 <summary><b>GET /api/chats</b></summary>
@@ -613,7 +785,7 @@ POST /api/presence
 </details>
 
 <details>
-<summary><b>POST /api/msg/send</b> — ارسال پیام / Send message</summary>
+<summary><b>POST /api/msg/send</b> — ارسال پیام</summary>
 
 ```http
 POST /api/msg/send
@@ -634,7 +806,7 @@ POST /api/msg/send
 </details>
 
 <details>
-<summary><b>GET /api/msg/list</b> — دریافت پیام‌ها / Fetch messages</summary>
+<summary><b>GET /api/msg/list</b> — دریافت پیام‌ها</summary>
 
 ```http
 GET /api/msg/list?cid=dm:ali_2000|sara_99&before=<ts>&limit=40
@@ -651,7 +823,7 @@ GET /api/msg/list?cid=dm:ali_2000|sara_99&before=<ts>&limit=40
 </details>
 
 <details>
-<summary><b>POST /api/msg/delete</b> — حذف پیام / Delete message</summary>
+<summary><b>POST /api/msg/delete</b> — حذف پیام</summary>
 
 ```http
 POST /api/msg/delete
@@ -661,7 +833,7 @@ POST /api/msg/delete
 </details>
 
 <details>
-<summary><b>POST /api/react</b> — واکنش / React</summary>
+<summary><b>POST /api/react</b> — واکنش</summary>
 
 ```http
 POST /api/react
@@ -675,7 +847,7 @@ POST /api/react
 </details>
 
 <details>
-<summary><b>POST /api/read</b> — خوانده‌شدن / Read receipt</summary>
+<summary><b>POST /api/read</b> — خوانده‌شدن</summary>
 
 ```http
 POST /api/read
@@ -685,7 +857,7 @@ POST /api/read
 </details>
 
 <details>
-<summary><b>POST /api/seen</b> — آخرین بازدید / Last seen</summary>
+<summary><b>POST /api/seen</b> — آخرین بازدید</summary>
 
 ```http
 POST /api/seen
@@ -704,10 +876,10 @@ POST /api/typing
 
 </details>
 
-👥 گروه‌ها / Groups
+### 👥 گروه‌ها
 
 <details>
-<summary><b>POST /api/grp/create</b> — ساخت گروه / Create group</summary>
+<summary><b>POST /api/grp/create</b> — ساخت گروه</summary>
 
 ```http
 POST /api/grp/create
@@ -746,7 +918,7 @@ POST /api/grp/create
 
 </details>
 
-🛠️ پنل مدیر / Admin
+### 🛠️ پنل مدیر
 
 <details>
 <summary><b>GET /api/admin/stats</b></summary>
@@ -777,11 +949,25 @@ POST /api/admin/invite
 
 </details>
 
+<br>
+
 ---
 
-📂 ساختار KV / KV Schema
+## 📡 API Reference
 
-```
+All endpoints mirror the Persian section above — same methods, paths, and payloads.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                            📂 KV SCHEMA / ساختار                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 📂 ساختار KV
+
+```yaml
 user:<username>         → { u, dn, ah, pk, admin, bio, ts }
 sess:<token>            → { u, exp }
 sessidx:<user>          → [token1, token2, ...]
@@ -800,16 +986,22 @@ cfg:main                → { serverName, maxMsgLen, announce, announceTs }
 meta:<key>              → anything
 ```
 
-💡 نکته: cid می‌تواند : داشته باشد (مثل dm:ali_2000|sara_99). زمان پیام در ۱۶ کاراکتر اول بعد از prefix هگز ذخیره می‌شود تا مرتب‌سازی Lexicographic معتبر باشد.
+> [!NOTE]
+> `cid` می‌تواند `:` داشته باشد (مثل `dm:ali_2000|sara_99`).  
+> زمان پیام در **۱۶ کاراکتر اول** بعد از prefix هگز ذخیره می‌شود تا مرتب‌سازی Lexicographic معتبر باشد.
 
-Note: cid may contain :. Message timestamp is stored in the first 16 hex chars after the prefix for valid lexicographic ordering.
+<br>
 
 ---
 
-🧪 تست محلی / Local Testing
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                         🧪 TESTING / تست محلی                              -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🧪 تست محلی
 
 ```bash
-# 1️⃣ Install wrangler (if not done)
+# 1️⃣ Install wrangler
 npm install -g wrangler
 
 # 2️⃣ Run local dev server
@@ -819,7 +1011,7 @@ wrangler dev
 # → http://localhost:8787
 ```
 
-wrangler.toml for local testing:
+**wrangler.toml** برای تست محلی:
 
 ```toml
 [[kv_namespaces]]
@@ -828,48 +1020,422 @@ id = "<local-dev-id>"
 preview_id = "<local-preview-id>"
 ```
 
+<br>
+
 ---
 
-🐛 عیب‌یابی / Troubleshooting
+## 🧪 Local Testing
+
+Same commands as above — `wrangler dev` on port 8787.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                        🐛 TROUBLESHOOTING / عیب‌یابی                        -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🐛 عیب‌یابی
+
+| مشکل | راه‌حل |
+|:-----|:-------|
+| «KV namespace not found» | نام اتصال دقیقاً `KV` نیست |
+| «Invalid setup code» | `ADMIN_SETUP_CODE` را بررسی کنید |
+| «Private key not found» | `localStorage` پاک شده |
+| «Rate limited» | ۱ دقیقه صبر کنید |
+| «Message too long» | از `maxMsgLen` بیشتر است |
+| «Group limit reached» | حداکثر ۲۰ عضو |
+| پیام‌ها رمزگشایی نمی‌شوند | با مرورگر/دستگاه اصلی وارد شوید |
+| «Subrequest limit» | پلن رایگان: سقف ۵۰ subrequest |
+
+<br>
+
+---
+
+## 🐛 Troubleshooting
+
+Same troubleshooting table — see Persian section above for exact error messages and solutions.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                         ⚠️ LIMITATIONS / محدودیت‌ها                         -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## ⚠️ محدودیت‌ها (پلن رایگان Cloudflare)
+
+| منبع | روزانه | ماهانه |
+|:-----|:------:|:------:|
+| درخواست‌های Worker | 100,000 | 3,000,000 |
+| Subrequest per invocation | 50 | — |
+| عملیات KV (Read) | 100,000 | 1,000,000 |
+| عملیات KV (Write) | 1,000 | 1,000 |
+| ذخیره‌سازی KV | — | 1 GB |
+
+> [!TIP]
+> 💡 به دلیل محدودیت ۵۰ subrequest، کد از بودجه‌بندی دقیق استفاده می‌کند.
+> اگر روی پلن پرداختی هستید، می‌توانید `MAX_MSGS_FETCH` و `DELETE_BUDGET` را افزایش دهید.
+
+<br>
+
+---
+
+## ⚠️ Limitations
+
+Same Cloudflare Free Tier limits as above — daily/monthly quotas for Worker requests, subrequests, KV reads/writes, and storage.
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                        🛠️ DEVELOPMENT / توسعه                              -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🛠️ توسعه
+
+### 📁 ساختار فایل
+
+```
+_worker.js          # همه‌چیز در یک فایل
+├── ⚙️ Configuration
+├── 🔧 Utilities
+├── 🗺️ KV Schema
+├── 🔐 Auth
+├── ✅ Validation
+├── 🛣️ Router
+└── 🎨 APP_HTML (UI)
+```
+
+### 🚀 راه‌اندازی محیط توسعه
+
+```bash
+git clone https://github.com/SeyedZellollahi/s-massenger.git
+cd s-massenger
+
+npm install -g wrangler
+wrangler login
+
+wrangler kv:namespace create KV --preview
+wrangler dev
+```
+
+### 💡 ایده‌های بهبود
+
+- 🔄 Web Push (با Service Worker)
+- 📎 ارسال فایل (فعلاً فقط تصویر)
+- 🎙️ پیام صوتی
+- 🔍 جستجوی سراسری
+- 💾 پشتیبان‌گیری از کلید خصوصی
+- 🌐 چندزبانه (fa, en, ar)
+- 📊 نمودار آمار پیشرفته
+- 🧪 تست‌های خودکار (Vitest + Miniflare)
+
+<br>
+
+---
+
+## 🛠️ Development
+
+Same structure and setup — see Persian section above.
+
+### 💡 Ideas
+
+- 🔄 Web Push
+- 📎 File upload
+- 🎙️ Voice messages
+- 🔍 Global search
+- 💾 Private key backup
+- 🌐 Multi-language
+- 📊 Advanced analytics
+- 🧪 Automated tests
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                         🤝 CONTRIBUTING / مشارکت                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🤝 مشارکت
 
 <table>
 <tr>
-<th width="50%">🇮🇷 مشکل</th>
-<th width="50%">🇬🇧 Issue</th>
-</tr>
-<tr>
-<td>
+<td width="50%" valign="top">
 
-· «KV namespace not found» → نام اتصال دقیقاً KV نیست
-· «Invalid setup code» → ADMIN_SETUP_CODE را بررسی کنید
-· «Private key not found» → localStorage پاک شده
-· «Rate limited» → ۱ دقیقه صبر کنید
-· «Message too long» → از maxMsgLen بیشتر است
-· «Group limit reached» → حداکثر ۲۰ عضو
-· پیام‌ها رمزگشایی نمی‌شوند → با مرورگر/دستگاه اصلی وارد شوید
+### 🇮🇷 مشارکت‌کنندگان عزیز خوش‌آمدید!
+
+1. **Fork** کنید
+2. **Branch** بسازید:
+   ```bash
+   git checkout -b feature/my-feature
+   ```
+3. **Commit** کنید:
+   ```bash
+   git commit -am 'افزودن ویژگی جدید'
+   ```
+4. **Push** کنید:
+   ```bash
+   git push origin feature/my-feature
+   ```
+5. **Pull Request** باز کنید
+
+**قواعد کد:**
+- ✅ `'use strict';` را در ابتدا داشته باشید
+- ✅ RTL و فارسی UI را حفظ کنید
+- ✅ قبل از PR، `wrangler dev` را تست کنید
+- ✅ کد را مستند کنید
 
 </td>
-<td>
+<td width="50%" valign="top">
 
-· "KV namespace not found" → binding name must be exactly KV
-· "Invalid setup code" → check ADMIN_SETUP_CODE
-· "Private key not found" → localStorage was cleared
-· "Rate limited" → wait 1 minute
-· "Message too long" → exceeds maxMsgLen
-· "Group limit reached" → max 20 members
-· Messages won't decrypt → use same browser/device
+### 🇬🇧 Contributors welcome!
+
+1. **Fork** the repo
+2. Create a **branch**:
+   ```bash
+   git checkout -b feature/my-feature
+   ```
+3. **Commit**:
+   ```bash
+   git commit -am 'Add new feature'
+   ```
+4. **Push**:
+   ```bash
+   git push origin feature/my-feature
+   ```
+5. Open a **Pull Request**
+
+**Code rules:**
+- ✅ Start with `'use strict';`
+- ✅ Keep RTL and Persian UI
+- ✅ Test with `wrangler dev` before PR
+- ✅ Document your code
 
 </td>
 </tr>
 </table>
 
+<br>
+
 ---
 
-⚠️ محدودیت‌ها / Limitations
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                            📜 LICENSE / مجوز                                -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-Cloudflare Free Tier limits
+## 📜 مجوز
 
-منبع / Resource روزانه / Daily ماهانه / Monthly
-Worker requests 100,000 3,000,000
-Subrequests / invocation 50 —
-KV reads 100
+```text
+MIT License
+
+Copyright (c) 2026 SeyedZellollahi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                               ❓ FAQ                                        -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## ❓ سوالات متداول
+
+<details>
+<summary><b>🇮🇷 آیا مدیر سرور می‌تواند پیام‌های من را بخواند؟</b></summary>
+
+**نه.** سرور فقط `(iv, ct)` را ذخیره می‌کند و هیچ کلیدی ندارد.  
+کلیدهای رمزنگاری فقط در مرورگر شما ساخته و ذخیره می‌شوند.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 Can the server admin read my messages?</b></summary>
+
+**No.** The server only stores `(iv, ct)` and holds no keys.  
+Encryption keys are generated and stored only in your browser.
+
+</details>
+
+<details>
+<summary><b>🇮🇷 اگر رمز عبورم را فراموش کنم چه می‌شود؟</b></summary>
+
+**هیچ راهی برای بازیابی وجود ندارد.** کلید خصوصی با رمز عبور شما (PBKDF2) رمزنگاری شده.  
+بدون رمز، نه می‌توانید وارد شوید، نه پیام‌های قدیمی را بخوانید.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 What if I forget my password?</b></summary>
+
+**There is no recovery.** The private key is encrypted with your password (PBKDF2).  
+Without it, you can neither log in nor read old messages.
+
+</details>
+
+<details>
+<summary><b>🇮🇷 چند کاربر می‌توانم داشته باشم؟</b></summary>
+
+روی پلن رایگان، عملاً محدودیتی از نظر تعداد کاربر وجود ندارد،  
+اما به دلیل سقف ۵۰ subrequest، گروه‌ها حداکثر ۲۰ عضو دارند.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 How many users can I have?</b></summary>
+
+No practical limit on user count for the Free Tier,  
+but due to the 50-subrequest limit, groups cap at 20 members.
+
+</details>
+
+<details>
+<summary><b>🇮🇷 آیا از پیام صوتی / فایل پشتیبانی می‌کند؟</b></summary>
+
+فعلاً فقط **پیام متنی** و **تصویر** (تا ~۱۱۸KB).  
+برای فایل، از Cloudflare R2 استفاده کنید و لینک را در پیام بفرستید.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 Does it support voice messages / files?</b></summary>
+
+Currently only **text** and **images** (~118KB max).  
+For files, use Cloudflare R2 and send the link in a message.
+
+</details>
+
+<details>
+<summary><b>🇮🇷 چطور مدیر دیگری اضافه کنم؟</b></summary>
+
+حداکثر ۳ مدیر مجاز است.  
+کاربران با `ADMIN_SETUP_CODE` ثبت‌نام کنند تا مدیر شوند.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 How to add another admin?</b></summary>
+
+Max 3 admins allowed.  
+Users who register with `ADMIN_SETUP_CODE` become admins.
+
+</details>
+
+<details>
+<summary><b>🇮🇷 اگر Cloudflare Worker من مسدود شود چه؟</b></summary>
+
+همه‌ی داده‌ها در KV هستند.  
+Worker دیگری بسازید، KV را متصل کنید، کد را آپلود کنید — همه‌چیز بازمی‌گردد.
+
+</details>
+
+<details>
+<summary><b>🇬🇧 What if my Cloudflare Worker gets banned?</b></summary>
+
+All data lives in KV.  
+Create a new Worker, bind the same KV, upload the code — everything comes back.
+
+</details>
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                             🌟 SUPPORT / حمایت                               -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+## 🌟 حمایت
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🇮🇷 اگر این پروژه برایتان مفید بود:
+
+- ⭐ **Star** بدهید
+- 🐛 **Bug** گزارش دهید
+- 💡 **Idea** پیشنهاد دهید
+- 🔗 به دوستانتان **معرفی** کنید
+
+</td>
+<td width="50%" valign="top">
+
+### 🇬🇧 If you find this useful:
+
+- ⭐ **Star** the repo
+- 🐛 **Report** bugs
+- 💡 **Suggest** ideas
+- 🔗 **Share** with friends
+
+</td>
+</tr>
+</table>
+
+<br>
+
+---
+
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--                              🏆 FOOTER                                      -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+<div align="center">
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=150&section=footer&text=Made%20with%20%E2%9D%A4%EF%B8%8F%20in%20Iran&fontSize=30&fontColor=ffffff&animation=twinkling" />
+
+<br>
+
+### 💚 ساخته شده با عشق در ایران
+
+### Made with ❤️ in Iran
+
+<br>
+
+**S-Massenger v1.1** — Secure • Free • Serverless
+
+<br>
+
+<a href="#-s-massenger">
+  <img src="https://img.shields.io/badge/⬆_بازگشت_به_بالا-6366F1?style=for-the-badge" />
+</a>
+
+<br>
+<br>
+
+![Made with Love](https://img.shields.io/badge/Made%20with-❤️-EF4444?style=for-the-badge)
+![Made in Iran](https://img.shields.io/badge/Made%20in-Iran-22C55E?style=for-the-badge)
+![Powered by Cloudflare](https://img.shields.io/badge/Powered%20by-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+
+<br>
+
+<sub>
+توسعه‌دهنده / Developer: <b><a href="https://github.com/SeyedZellollahi">SeyedZellollahi</a></b><br>
+مجوز / License: <b>MIT</b> • نسخه / Version: <b>1.1</b>
+</sub>
+
+</div>
+
